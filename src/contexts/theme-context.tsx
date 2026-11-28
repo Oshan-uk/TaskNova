@@ -42,11 +42,14 @@ export function TaskNovaThemeProvider({
     loadTheme();
   }, []);
 
-  const setThemeMode = (newMode: ThemeMode) => {
+  const setThemeMode = async (newMode: ThemeMode) => {
     setMode(newMode);
-    AsyncStorage.setItem(THEME_STORAGE_KEY, newMode).catch((error) => {
+
+    try {
+      await AsyncStorage.setItem(THEME_STORAGE_KEY, newMode);
+    } catch (error) {
       console.error('Failed to save theme preference:', error);
-    });
+    }
   };
 
   const theme =
@@ -74,9 +77,7 @@ export function useTaskNovaTheme() {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error(
-      'useTaskNovaTheme must be used inside TaskNovaThemeProvider'
-    );
+    throw new Error('useTaskNovaTheme must be used inside TaskNovaThemeProvider');
   }
 
   return context;

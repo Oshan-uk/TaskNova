@@ -73,49 +73,59 @@ export type ThemeColor = keyof typeof Colors.light;
 export const NeumorphicShadows = {
   light: {
     raised: {
-      shadowColor: '#C5C4C3',
-      shadowOffset: { width: 6, height: 6 },
-      shadowOpacity: 0.8,
-      shadowRadius: 10,
-      elevation: 6,
+      shadowColor: '#A3B1C6',
+      shadowOffset: { width: 7, height: 7 },
+      shadowOpacity: 0.65,
+      shadowRadius: 12,
+      elevation: 7,
     },
-
+    highlight: {
+      shadowColor: '#FFFFFF',
+      shadowOffset: { width: -7, height: -7 },
+      shadowOpacity: 0.95,
+      shadowRadius: 12,
+      elevation: 0,
+    },
     pressed: {
-      shadowColor: '#C5C4C3',
-      shadowOffset: { width: 2, height: 2 },
-      shadowOpacity: 0.5,
-      shadowRadius: 4,
+      shadowColor: '#A3B1C6',
+      shadowOffset: { width: 3, height: 3 },
+      shadowOpacity: 0.45,
+      shadowRadius: 5,
       elevation: 2,
     },
   },
-
   dark: {
     raised: {
       shadowColor: '#080B10',
-      shadowOffset: { width: 6, height: 6 },
+      shadowOffset: { width: 7, height: 7 },
+      shadowOpacity: 0.8,
+      shadowRadius: 12,
+      elevation: 7,
+    },
+    highlight: {
+      shadowColor: '#35404F',
+      shadowOffset: { width: -5, height: -5 },
       shadowOpacity: 0.7,
       shadowRadius: 10,
-      elevation: 6,
+      elevation: 0,
     },
-
     pressed: {
       shadowColor: '#080B10',
-      shadowOffset: { width: 2, height: 2 },
-      shadowOpacity: 0.5,
-      shadowRadius: 4,
+      shadowOffset: { width: 3, height: 3 },
+      shadowOpacity: 0.6,
+      shadowRadius: 5,
       elevation: 2,
     },
   },
 } as const;
 
-
 export const CyanGlow = {
   shadowColor: '#42D6E8',
   shadowOffset: { width: 0, height: 0 },
-  shadowOpacity: 0.45,
-  shadowRadius: 9,
-  elevation: 6,
-};
+  shadowOpacity: 0.5,
+  shadowRadius: 12,
+  elevation: 8,
+} as const;
 
 
 export const Fonts = Platform.select({

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
-import NeumorphicCard from '@/components/ui/neumorphic-card';
+import GlassCard from '@/components/ui/glass-card';
 
 type TaskCardProps = {
   title: string;
@@ -16,7 +16,7 @@ export default function TaskCard({
   const { colors } = useTaskNovaTheme();
 
   return (
-    <NeumorphicCard style={styles.card}>
+    <GlassCard style={styles.card} intensity={30} borderRadius={22}>
       <View style={styles.content}>
         <View style={styles.textContainer}>
           <Text style={[styles.title, { color: colors.text }]}>
@@ -32,16 +32,24 @@ export default function TaskCard({
           style={[
             styles.status,
             {
-              backgroundColor: completed ? colors.mint : colors.peach,
+              backgroundColor: completed
+                ? colors.mint
+                : colors.peach,
+              borderColor: colors.glassBorder,
             },
           ]}
         >
-          <Text style={[styles.statusText, { color: colors.text }]}>
+          <Text
+            style={[
+              styles.statusText,
+              { color: completed ? colors.success : colors.warning },
+            ]}
+          >
             {completed ? 'Done' : 'Pending'}
           </Text>
         </View>
       </View>
-    </NeumorphicCard>
+    </GlassCard>
   );
 }
 
@@ -70,6 +78,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 20,
+    borderWidth: 1,
   },
   statusText: {
     fontSize: 12,

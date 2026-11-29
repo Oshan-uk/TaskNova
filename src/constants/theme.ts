@@ -1,132 +1,155 @@
 import '@/global.css';
-
 import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#3E414B',
-    background: '#EAE9E8',
-    backgroundElement: '#F1F0EF',
-    backgroundSelected: '#DCDDE1',
-
-    
-    textSecondary: '#85858D',
-
-    
-    primary: '#A9D5F2',
-    cyan: '#55CFE0',
-
-    
-    peach: '#F6D0C6',
-    mint: '#C5E7DC',
-    lavender: '#DCD2F1',
-
-    
-    border: '#E1E0DF',
+    text: '#29213D',
+    background: '#F4F0FF',
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#EDE5FF',
+    textSecondary: '#817794',
+    primary: '#7952D6',
+    cyan: '#7952D6',
+    peach: '#F2E8FF',
+    mint: '#E9E0FF',
+    lavender: '#E5DAFF',
+    border: '#E5DAFF',
     shadowLight: '#FFFFFF',
-    shadowDark: '#C5C4C3',
-
-    
-    success: '#67BFA0',
-    danger: '#E88787',
-    warning: '#E8B96B',
+    shadowDark: '#D5C9ED',
+    glass: 'rgba(255,255,255,0.68)',
+    glassStrong: 'rgba(255,255,255,0.85)',
+    glassBorder: 'rgba(255,255,255,0.8)',
+    glassHighlight: 'rgba(255,255,255,0.55)',
+    glow: '#B69CFF',
+    gradientStart: '#F4F0FF',
+    gradientMiddle: '#EDE5FF',
+    gradientEnd: '#FFFFFF',
+    success: '#55B98A',
+    danger: '#E87991',
+    warning: '#E5AD58',
   },
-
   dark: {
-    text: '#F1F3F7',
-    background: '#171B22',
-    backgroundElement: '#222833',
-    backgroundSelected: '#303846',
-
-    
-    textSecondary: '#A0A8B5',
-
-    
-    primary: '#75BDE8',
-    cyan: '#42D6E8',
-
-    
-    peach: '#493A3B',
-    mint: '#29463F',
-    lavender: '#39344F',
-
-    
-    border: '#303846',
-    shadowLight: '#2C3440',
-    shadowDark: '#10141A',
-
-    
-    success: '#65C7A2',
-    danger: '#F08080',
+    text: '#F7F3FF',
+    background: '#100D1C',
+    backgroundElement: '#19142A',
+    backgroundSelected: '#302448',
+    textSecondary: '#AAA0C3',
+    primary: '#9B7BFF',
+    cyan: '#B9A4FF',
+    peach: '#392846',
+    mint: '#263B3B',
+    lavender: '#302448',
+    border: '#40345C',
+    shadowLight: '#302448',
+    shadowDark: '#080611',
+    glass: 'rgba(37,29,58,0.76)',
+    glassStrong: 'rgba(42,33,67,0.92)',
+    glassBorder: 'rgba(185,164,255,0.18)',
+    glassHighlight: 'rgba(196,165,255,0.12)',
+    glow: '#9B7BFF',
+    gradientStart: '#100D1C',
+    gradientMiddle: '#19142A',
+    gradientEnd: '#241A3B',
+    success: '#65C99A',
+    danger: '#F08096',
     warning: '#E8B96B',
   },
 } as const;
 
-
-
 export type ThemeMode = 'light' | 'dark' | 'system';
-
 export type ThemeColor = keyof typeof Colors.light;
 
-
+export const GlassShadows = {
+  light: {
+    card: {
+      shadowColor: '#7952D6',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.12,
+      shadowRadius: 18,
+      elevation: 6,
+    },
+    glow: {
+      shadowColor: '#9B7BFF',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.28,
+      shadowRadius: 14,
+      elevation: 5,
+    },
+  },
+  dark: {
+    card: {
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.35,
+      shadowRadius: 18,
+      elevation: 7,
+    },
+    glow: {
+      shadowColor: '#9B7BFF',
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.38,
+      shadowRadius: 16,
+      elevation: 6,
+    },
+  },
+} as const;
 
 export const NeumorphicShadows = {
   light: {
     raised: {
       shadowColor: '#A3B1C6',
-      shadowOffset: { width: 7, height: 7 },
-      shadowOpacity: 0.65,
-      shadowRadius: 12,
-      elevation: 7,
+      shadowOffset: { width: 4, height: 4 },
+      shadowOpacity: 0.2,
+      shadowRadius: 8,
+      elevation: 4,
     },
     highlight: {
       shadowColor: '#FFFFFF',
-      shadowOffset: { width: -7, height: -7 },
-      shadowOpacity: 0.95,
-      shadowRadius: 12,
+      shadowOffset: { width: -3, height: -3 },
+      shadowOpacity: 0.5,
+      shadowRadius: 6,
       elevation: 0,
     },
     pressed: {
       shadowColor: '#A3B1C6',
-      shadowOffset: { width: 3, height: 3 },
-      shadowOpacity: 0.45,
-      shadowRadius: 5,
+      shadowOffset: { width: 2, height: 2 },
+      shadowOpacity: 0.2,
+      shadowRadius: 4,
       elevation: 2,
     },
   },
   dark: {
     raised: {
-      shadowColor: '#080B10',
-      shadowOffset: { width: 7, height: 7 },
-      shadowOpacity: 0.8,
-      shadowRadius: 12,
-      elevation: 7,
+      shadowColor: '#080611',
+      shadowOffset: { width: 4, height: 4 },
+      shadowOpacity: 0.4,
+      shadowRadius: 8,
+      elevation: 4,
     },
     highlight: {
-      shadowColor: '#35404F',
-      shadowOffset: { width: -5, height: -5 },
-      shadowOpacity: 0.7,
-      shadowRadius: 10,
+      shadowColor: '#40345C',
+      shadowOffset: { width: -3, height: -3 },
+      shadowOpacity: 0.25,
+      shadowRadius: 6,
       elevation: 0,
     },
     pressed: {
-      shadowColor: '#080B10',
-      shadowOffset: { width: 3, height: 3 },
-      shadowOpacity: 0.6,
-      shadowRadius: 5,
+      shadowColor: '#080611',
+      shadowOffset: { width: 2, height: 2 },
+      shadowOpacity: 0.3,
+      shadowRadius: 4,
       elevation: 2,
     },
   },
 } as const;
 
 export const CyanGlow = {
-  shadowColor: '#42D6E8',
+  shadowColor: '#9B7BFF',
   shadowOffset: { width: 0, height: 0 },
-  shadowOpacity: 0.5,
+  shadowOpacity: 0.35,
   shadowRadius: 12,
-  elevation: 8,
+  elevation: 6,
 } as const;
-
 
 export const Fonts = Platform.select({
   ios: {
@@ -135,14 +158,12 @@ export const Fonts = Platform.select({
     rounded: 'ui-rounded',
     mono: 'ui-monospace',
   },
-
   default: {
     sans: 'normal',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
   },
-
   web: {
     sans: 'var(--font-display)',
     serif: 'var(--font-serif)',
@@ -150,7 +171,6 @@ export const Fonts = Platform.select({
     mono: 'var(--font-mono)',
   },
 });
-
 
 export const Spacing = {
   half: 2,
@@ -161,7 +181,6 @@ export const Spacing = {
   five: 32,
   six: 64,
 } as const;
-
 
 export const BottomTabInset = Platform.select({
   ios: 50,

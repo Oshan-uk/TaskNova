@@ -1,12 +1,42 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { ComponentProps } from 'react';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AddTabButton from '@/components/ui/add-tab-button';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+const createTabIcon = (name: IconName) =>
+  ({ focused }: { focused: boolean }) => (
+    <View
+      style={{
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: focused ? '#8B5CF6' : '#EDE5F9',
+        borderWidth: 1,
+        borderBottomWidth: 3,
+        borderColor: focused ? '#5B21B6' : '#CDBBEA',
+        borderTopColor: focused ? '#C4B5FD' : '#FFFFFF',
+        elevation: focused ? 6 : 2,
+      }}
+    >
+      <Ionicons
+        name={name}
+        size={20}
+        color={focused ? '#FFFFFF' : '#74619A'}
+      />
+    </View>
+  );
+
 export default function AppTabs() {
-  const { colors } = useTaskNovaTheme();
   const insets = useSafeAreaInsets();
+  const { colors } = useTaskNovaTheme();
 
   return (
     <Tabs
@@ -15,14 +45,27 @@ export default function AppTabs() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: colors.background,
-          borderTopWidth: 1,
-          borderTopColor: colors.glassBorder,
-          height: 60 + insets.bottom,
+          position: 'absolute',
+          bottom: insets.bottom + 16,
+          marginHorizontal: 16,
+          height: 76,
           paddingTop: 7,
-          paddingBottom: Math.max(insets.bottom, 8),
+          paddingBottom: 7,
+          borderRadius: 24,
+          backgroundColor: colors.background,
+          borderWidth: 1,
+          borderBottomWidth: 5,
+          borderColor: colors.glassBorder,
           overflow: 'visible',
           elevation: 12,
+          shadowColor: '#3B1D6E',
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: 0.2,
+          shadowRadius: 10,
+        },
+        tabBarIconStyle: {
+          width: 36,
+          height: 36,
         },
         tabBarLabelStyle: {
           fontSize: 11,
@@ -34,13 +77,7 @@ export default function AppTabs() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="home-outline"
-              color={color as string}
-              size={size}
-            />
-          ),
+          tabBarIcon: createTabIcon('home'),
         }}
       />
 
@@ -48,13 +85,7 @@ export default function AppTabs() {
         name="tasks"
         options={{
           title: 'Tasks',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="list-outline"
-              color={color as string}
-              size={size}
-            />
-          ),
+          tabBarIcon: createTabIcon('list'),
         }}
       />
 
@@ -72,13 +103,7 @@ export default function AppTabs() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="person-outline"
-              color={color as string}
-              size={size}
-            />
-          ),
+          tabBarIcon: createTabIcon('person'),
         }}
       />
 
@@ -86,13 +111,7 @@ export default function AppTabs() {
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="settings-outline"
-              color={color as string}
-              size={size}
-            />
-          ),
+          tabBarIcon: createTabIcon('settings'),
         }}
       />
     </Tabs>

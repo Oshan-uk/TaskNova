@@ -6,6 +6,7 @@ import {
   TaskNovaThemeProvider,
   useTaskNovaTheme,
 } from '@/contexts/theme-context';
+import { AuthProvider } from '@/contexts/auth-context';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,7 +24,9 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <TaskNovaThemeProvider>
-      <RootNavigator />
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
     </TaskNovaThemeProvider>
   );
 }

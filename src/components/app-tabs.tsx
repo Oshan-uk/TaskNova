@@ -52,7 +52,7 @@ export default function AppTabs() {
           paddingTop: 7,
           paddingBottom: 7,
           borderRadius: 24,
-          backgroundColor: colors.background,
+          backgroundColor: '#c8b0f1',
           borderWidth: 1,
           borderBottomWidth: 5,
           borderColor: colors.glassBorder,

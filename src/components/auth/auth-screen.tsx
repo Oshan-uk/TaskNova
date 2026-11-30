@@ -17,7 +17,7 @@ import { useTaskNovaTheme } from '@/contexts/theme-context';
 type AuthMode = 'login' | 'register';
 
 export default function AuthScreen() {
-  const { colors } = useTaskNovaTheme();
+  const { colors, theme } = useTaskNovaTheme();
   const { login, register } = useAuth();
 
   const [mode, setMode] = useState<AuthMode>('login');
@@ -29,6 +29,13 @@ export default function AuthScreen() {
   const [error, setError] = useState('');
 
   const isLogin = mode === 'login';
+  const isDark = theme === 'dark';
+
+  const background = isDark ? colors.background : '#FFFFFF';
+  const textColor = isDark ? colors.text : '#25213A';
+  const secondaryColor = isDark ? colors.textSecondary : '#88849A';
+  const inputBackground = isDark ? colors.glass : '#FFFFFF';
+  const inputBorder = isDark ? colors.glassBorder : '#E9E5F2';
 
   const handleAuth = async () => {
     setError('');
@@ -107,95 +114,117 @@ export default function AuthScreen() {
   const styles = StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: background,
     },
     scrollContent: {
       flexGrow: 1,
-      justifyContent: 'center',
-      paddingHorizontal: 24,
-      paddingVertical: 40,
+      paddingBottom: 28,
     },
-    brand: {
+    header: {
+      height: 310,
+      backgroundColor: 'rgba(114, 82, 214, 0.88)',
+      borderBottomLeftRadius: 40,
+      borderBottomRightRadius: 40,
+      borderBottomWidth: 1,
+      borderLeftWidth: 1,
+      borderRightWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.35)',
       alignItems: 'center',
-      marginBottom: 32,
+      justifyContent: 'center',
+      paddingTop: 20,
+      shadowColor: '#7252D6',
+      shadowOffset: { width: 0, height: 12 },
+      shadowOpacity: 0.25,
+      shadowRadius: 20,
+      elevation: 10,
+    },
+    logoFrame: {
+      width: 110,
+      height: 110,
+      borderRadius: 30,
+      backgroundColor: '#FFFFFF',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 15,
+      shadowColor: '#30205F',
+      shadowOffset: { width: 9, height: 9 },
+      shadowOpacity: 0.3,
+      shadowRadius: 16,
+      elevation: 10,
     },
     logo: {
-      width: 76,
-      height: 76,
-      borderRadius: 25,
-      backgroundColor: colors.primary,
+      width: 96,
+      height: 96,
+      borderRadius: 27,
+      backgroundColor: 'rgba(114, 82, 214, 0.12)',
+      borderWidth: 1,
+      borderColor: 'rgba(114, 82, 214, 0.15)',
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: 16,
-      shadowColor: colors.glow,
-      shadowOffset: { width: 0, height: 7 },
-      shadowOpacity: 0.4,
-      shadowRadius: 14,
-      elevation: 9,
     },
     brandName: {
-      fontSize: 30,
+      color: '#FFFFFF',
+      fontSize: 27,
       fontWeight: '900',
-      color: colors.text,
       letterSpacing: 1,
     },
     tagline: {
-      fontSize: 13,
-      color: colors.textSecondary,
-      marginTop: 6,
+      color: '#E9E2FF',
+      fontSize: 12,
+      marginTop: 5,
+      letterSpacing: 0.4,
     },
-    card: {
-      backgroundColor: colors.glass,
-      borderWidth: 1,
-      borderColor: colors.glassBorder,
-      borderRadius: 26,
-      padding: 23,
-      shadowColor: colors.glow,
-      shadowOffset: { width: 0, height: 5 },
-      shadowOpacity: 0.12,
-      shadowRadius: 15,
-      elevation: 5,
+    form: {
+      paddingHorizontal: 25,
+      paddingTop: 31,
     },
     heading: {
-      fontSize: 25,
-      fontWeight: '800',
-      color: colors.text,
-      marginBottom: 7,
+      color: textColor,
+      fontSize: 27,
+      fontWeight: '900',
+      letterSpacing: -0.7,
     },
     description: {
+      color: secondaryColor,
       fontSize: 13,
-      color: colors.textSecondary,
-      marginBottom: 25,
       lineHeight: 20,
+      marginTop: 8,
+      marginBottom: 17,
     },
     label: {
-      fontSize: 12,
-      fontWeight: '700',
-      color: colors.text,
+      color: textColor,
+      fontSize: 11,
+      fontWeight: '800',
+      letterSpacing: 0.8,
+      marginTop: 16,
       marginBottom: 9,
-      marginTop: 15,
     },
     inputContainer: {
-      height: 54,
+      height: 55,
       borderWidth: 1,
-      borderColor: colors.glassBorder,
-      borderRadius: 15,
-      backgroundColor: colors.background,
+      borderColor: inputBorder,
+      borderRadius: 16,
+      backgroundColor: inputBackground,
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 15,
+      shadowColor: isDark ? '#000000' : '#B7A9D8',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: isDark ? 0.12 : 0.09,
+      shadowRadius: 10,
+      elevation: 2,
     },
     inputIcon: {
-      marginRight: 11,
+      marginRight: 12,
     },
     input: {
       flex: 1,
       height: '100%',
-      color: colors.text,
+      color: textColor,
       fontSize: 14,
     },
     passwordToggle: {
-      padding: 5,
+      padding: 6,
     },
     errorContainer: {
       backgroundColor: '#E74C3C18',
@@ -212,18 +241,18 @@ export default function AuthScreen() {
       marginLeft: 8,
     },
     submitButton: {
-      height: 55,
-      borderRadius: 16,
-      backgroundColor: colors.primary,
+      height: 56,
+      borderRadius: 17,
+      backgroundColor: '#7252D6',
       justifyContent: 'center',
       alignItems: 'center',
-      marginTop: 25,
+      marginTop: 27,
       flexDirection: 'row',
-      shadowColor: colors.glow,
-      shadowOffset: { width: 0, height: 5 },
+      shadowColor: '#7252D6',
+      shadowOffset: { width: 0, height: 6 },
       shadowOpacity: 0.3,
-      shadowRadius: 10,
-      elevation: 6,
+      shadowRadius: 12,
+      elevation: 7,
     },
     submitText: {
       color: '#FFFFFF',
@@ -233,25 +262,25 @@ export default function AuthScreen() {
     switchContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
-      marginTop: 25,
+      marginTop: 24,
       flexWrap: 'wrap',
     },
     switchText: {
-      color: colors.textSecondary,
+      color: secondaryColor,
       fontSize: 13,
     },
     switchAction: {
-      color: colors.primary,
+      color: '#7252D6',
       fontSize: 13,
       fontWeight: '800',
       marginLeft: 5,
     },
     footer: {
       alignItems: 'center',
-      marginTop: 28,
+      marginTop: 27,
     },
     footerText: {
-      color: colors.textSecondary,
+      color: secondaryColor,
       fontSize: 11,
     },
   });
@@ -266,18 +295,25 @@ export default function AuthScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.brand}>
-          <View style={styles.logo}>
-            <Ionicons name="checkmark-done" size={39} color="#FFFFFF" />
+        <View style={styles.header}>
+          <View style={styles.logoFrame}>
+            <View style={styles.logo}>
+              <Ionicons
+                name="checkmark-done"
+                size={43}
+                color="#7252D6"
+              />
+            </View>
           </View>
 
           <Text style={styles.brandName}>TaskNova</Text>
+
           <Text style={styles.tagline}>
             Organize your day. Achieve more.
           </Text>
         </View>
 
-        <View style={styles.card}>
+        <View style={styles.form}>
           <Text style={styles.heading}>
             {isLogin ? 'Welcome Back!' : 'Create Account'}
           </Text>
@@ -294,14 +330,14 @@ export default function AuthScreen() {
             <Ionicons
               name="mail-outline"
               size={19}
-              color={colors.textSecondary}
+              color="#9078D8"
               style={styles.inputIcon}
             />
 
             <TextInput
               style={styles.input}
               placeholder="Enter your email"
-              placeholderTextColor={colors.textSecondary}
+              placeholderTextColor={secondaryColor}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -317,14 +353,14 @@ export default function AuthScreen() {
             <Ionicons
               name="lock-closed-outline"
               size={19}
-              color={colors.textSecondary}
+              color="#9078D8"
               style={styles.inputIcon}
             />
 
             <TextInput
               style={styles.input}
               placeholder="Enter your password"
-              placeholderTextColor={colors.textSecondary}
+              placeholderTextColor={secondaryColor}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -339,7 +375,7 @@ export default function AuthScreen() {
               <Ionicons
                 name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                 size={20}
-                color={colors.textSecondary}
+                color={secondaryColor}
               />
             </Pressable>
           </View>
@@ -352,14 +388,14 @@ export default function AuthScreen() {
                 <Ionicons
                   name="shield-checkmark-outline"
                   size={19}
-                  color={colors.textSecondary}
+                  color="#9078D8"
                   style={styles.inputIcon}
                 />
 
                 <TextInput
                   style={styles.input}
                   placeholder="Confirm your password"
-                  placeholderTextColor={colors.textSecondary}
+                  placeholderTextColor={secondaryColor}
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}
                   secureTextEntry={!showPassword}
@@ -372,7 +408,11 @@ export default function AuthScreen() {
 
           {error !== '' && (
             <View style={styles.errorContainer}>
-              <Ionicons name="alert-circle" size={17} color="#E74C3C" />
+              <Ionicons
+                name="alert-circle"
+                size={17}
+                color="#E74C3C"
+              />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
@@ -416,12 +456,12 @@ export default function AuthScreen() {
               </Text>
             </Pressable>
           </View>
-        </View>
 
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            TaskNova • Stay focused. Stay productive.
-          </Text>
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              TaskNova • Stay focused. Stay productive.
+            </Text>
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

@@ -15,6 +15,7 @@ type GlassCardProps = {
   intensity?: number;
   borderRadius?: number;
   glow?: boolean;
+  padding?: number;
 };
 
 export default function GlassCard({
@@ -23,6 +24,7 @@ export default function GlassCard({
   intensity = 35,
   borderRadius = 24,
   glow = false,
+  padding = 12,
 }: GlassCardProps) {
   const { colors, theme } = useTaskNovaTheme();
 
@@ -31,13 +33,7 @@ export default function GlassCard({
     : GlassShadows[theme].card;
 
   return (
-    <View
-      style={[
-        styles.container,
-        shadow,
-        style,
-      ]}
-    >
+    <View style={[styles.container, shadow, style]}>
       <BlurView
         intensity={intensity}
         tint={theme === 'dark' ? 'dark' : 'light'}
@@ -47,6 +43,7 @@ export default function GlassCard({
             borderRadius,
             backgroundColor: colors.glass,
             borderColor: colors.glassBorder,
+            padding,
           },
         ]}
       >
@@ -58,11 +55,11 @@ export default function GlassCard({
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 24,
-  },
+  borderRadius: 24,
+  overflow: 'hidden',
+},
   glass: {
     borderWidth: 1,
     overflow: 'hidden',
-    padding: 16,
   },
 });

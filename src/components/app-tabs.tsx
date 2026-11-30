@@ -1,28 +1,28 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import AddTabButton from '@/components/ui/add-tab-button';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 
 export default function AppTabs() {
-  const { colors, theme } = useTaskNovaTheme();
+  const { colors } = useTaskNovaTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.cyan,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: colors.backgroundElement,
-          borderTopColor: colors.border,
+          backgroundColor: colors.background,
           borderTopWidth: 1,
-          height: 68,
-          paddingTop: 8,
-          paddingBottom: 8,
+          borderTopColor: colors.glassBorder,
+          height: 60 + insets.bottom,
+          paddingTop: 7,
+          paddingBottom: Math.max(insets.bottom, 8),
+          overflow: 'visible',
           elevation: 12,
-          shadowColor: theme === 'dark' ? '#000000' : '#A3B1C6',
-          shadowOpacity: 0.15,
-          shadowRadius: 10,
-          shadowOffset: { width: 0, height: -4 },
         },
         tabBarLabelStyle: {
           fontSize: 11,
@@ -34,11 +34,11 @@ export default function AppTabs() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, size }) => (
             <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              size={23}
-              color={focused ? colors.cyan : colors.textSecondary}
+              name="home-outline"
+              color={color as string}
+              size={size}
             />
           ),
         }}
@@ -48,26 +48,22 @@ export default function AppTabs() {
         name="tasks"
         options={{
           title: 'Tasks',
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, size }) => (
             <Ionicons
-              name={focused ? 'checkbox' : 'checkbox-outline'}
-              size={23}
-              color={focused ? colors.cyan : colors.textSecondary}
+              name="list-outline"
+              color={color as string}
+              size={size}
             />
           ),
         }}
       />
 
       <Tabs.Screen
-        name="completed"
+        name="add"
         options={{
-          title: 'Completed',
-          tabBarIcon: ({ focused }) => (
-            <Ionicons
-              name={focused ? 'checkmark-circle' : 'checkmark-circle-outline'}
-              size={23}
-              color={focused ? colors.cyan : colors.textSecondary}
-            />
+          title: '',
+          tabBarButton: props => (
+            <AddTabButton onPress={event => props.onPress?.(event)} />
           ),
         }}
       />
@@ -76,20 +72,27 @@ export default function AppTabs() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ color, size }) => (
             <Ionicons
-              name={focused ? 'person' : 'person-outline'}
-              size={23}
-              color={focused ? colors.cyan : colors.textSecondary}
+              name="person-outline"
+              color={color as string}
+              size={size}
             />
           ),
         }}
       />
 
       <Tabs.Screen
-        name="explore"
+        name="settings"
         options={{
-          href: null,
+          title: 'Settings',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons
+              name="settings-outline"
+              color={color as string}
+              size={size}
+            />
+          ),
         }}
       />
     </Tabs>

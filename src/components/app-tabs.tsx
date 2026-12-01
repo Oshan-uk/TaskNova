@@ -1,11 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import { ComponentProps } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AddTabButton from '@/components/ui/add-tab-button';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
-
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -37,13 +36,15 @@ const createTabIcon = (name: IconName) =>
 export default function AppTabs() {
   const insets = useSafeAreaInsets();
   const { colors, theme } = useTaskNovaTheme();
+  const router = useRouter();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme === 'dark' ? '#000000' : colors.primary,
-        tabBarInactiveTintColor: theme === 'dark' ? '#000000' : colors.textSecondary,
+        tabBarInactiveTintColor:
+          theme === 'dark' ? '#000000' : colors.textSecondary,
         tabBarStyle: {
           position: 'absolute',
           bottom: insets.bottom + 16,
@@ -93,8 +94,15 @@ export default function AppTabs() {
         name="add"
         options={{
           title: '',
-          tabBarButton: props => (
-            <AddTabButton onPress={event => props.onPress?.(event)} />
+          tabBarButton: () => (
+            <AddTabButton
+              onPress={() =>
+                router.navigate({
+                  pathname: '/add',
+                  params: { id: '' },
+                })
+              }
+            />
           ),
         }}
       />

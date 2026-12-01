@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   query,
   serverTimestamp,
@@ -12,6 +13,10 @@ import {
 } from 'firebase/firestore';
 
 import { auth, db } from '@/config/firebase';
+import {
+  cancelTaskNotification,
+  scheduleTaskNotification,
+} from '@/services/notification.service';
 
 export interface Task {
   id: string;
@@ -54,6 +59,16 @@ export const createTask = async (taskData: TaskInput) => {
     updatedAt: serverTimestamp(),
   });
 
+  try {
+    await scheduleTaskNotification(
+      docRef.id,
+      taskData.title,
+      taskData.dueDate
+    );
+  } catch (error) {
+    console.error('Unable to schedule task notification:', error);
+  }
+
   return docRef.id;
 };
 
@@ -95,6 +110,13 @@ export const updateTask = async (
   }
 
   const taskRef = doc(db, 'tasks', taskId);
+  const existingTask = await getDoc(taskRef);
+
+  if (!existingTask.exists() || existingTask.data().userId !== user.uid) {
+    throw new Error('Task not found or access denied.');
+  }
+
+  const currentTask = existingTask.data();
 
   const updates = {
     ...taskData,
@@ -107,6 +129,35 @@ export const updateTask = async (
   };
 
   await updateDoc(taskRef, updates);
+
+  if (taskData.completed === true) {
+    try {
+      await cancelTaskNotification(taskId);
+    } catch (error) {
+      console.error('Unable to cancel task notification:', error);
+    }
+
+    return;
+  }
+
+  const updatedTitle = taskData.title ?? currentTask.title;
+
+  const updatedDueDate =
+    taskData.dueDate !== undefined
+      ? taskData.dueDate
+      : currentTask.dueDate?.toDate() ?? null;
+
+  if (taskData.completed === false || taskData.dueDate !== undefined || taskData.title !== undefined) {
+    try {
+      await scheduleTaskNotification(
+        taskId,
+        updatedTitle,
+        updatedDueDate
+      );
+    } catch (error) {
+      console.error('Unable to update task notification:', error);
+    }
+  }
 };
 
 export const deleteTask = async (taskId: string) => {
@@ -117,6 +168,17 @@ export const deleteTask = async (taskId: string) => {
   }
 
   const taskRef = doc(db, 'tasks', taskId);
+  const existingTask = await getDoc(taskRef);
+
+  if (!existingTask.exists() || existingTask.data().userId !== user.uid) {
+    throw new Error('Task not found or access denied.');
+  }
 
   await deleteDoc(taskRef);
+
+  try {
+    await cancelTaskNotification(taskId);
+  } catch (error) {
+    console.error('Unable to cancel task notification:', error);
+  }
 };

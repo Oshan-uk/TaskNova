@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, {
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -15,7 +15,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 import {
@@ -74,8 +78,31 @@ export default function AddScreen() {
   const surface = isDark ? '#25213B' : '#FFFFFF';
   const border = colors.glassBorder;
 
+  useFocusEffect(
+    useCallback(() => {
+      if (!id) {
+        setTitle('');
+        setDescription('');
+        setCategory('Personal');
+        setPriority('Medium');
+        setDueDate(null);
+        setSelectedDate('No Date');
+        setShowDatePicker(false);
+        setShowTimePicker(false);
+        setSaving(false);
+
+        const defaultTime = new Date();
+        defaultTime.setHours(9, 0, 0, 0);
+        setDueTime(defaultTime);
+      }
+    }, [id])
+  );
+
   useEffect(() => {
-    if (!id) return;
+    if (!id) {
+      setLoadingTask(false);
+      return;
+    }
 
     const loadTask = async () => {
       try {

@@ -1,9 +1,17 @@
-import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ComponentRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurTargetView, BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import {
+  Alert,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -16,33 +24,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 import AnalogClock from '@/components/ui/analog-clock';
-
-const tasks = [
-  {
-    id: '1',
-    title: 'Complete assignment',
-    time: '09:00 AM',
-    category: 'Study',
-    icon: 'book-outline' as const,
-    completed: false,
-  },
-  {
-    id: '2',
-    title: 'Read programming notes',
-    time: '11:30 AM',
-    category: 'Learning',
-    icon: 'code-slash-outline' as const,
-    completed: false,
-  },
-  {
-    id: '3',
-    title: 'Go for a workout',
-    time: '05:00 PM',
-    category: 'Personal',
-    icon: 'fitness-outline' as const,
-    completed: false,
-  },
-];
+import Skeleton from '@/components/Skeleton';
+import { getTasks, Task } from '@/services/task.service';
 
 const lightGradient = ['#DDD6FE', '#E0E7FF', '#FBCFE8', '#BFDBFE'] as const;
 
@@ -64,13 +47,43 @@ const getGreeting = () => {
 
 const formatCount = (count: number) => String(count).padStart(2, '0');
 
+const getCategoryIcon = (
+  category: string,
+): keyof typeof Ionicons.glyphMap => {
+  const normalizedCategory = category.toLowerCase();
+
+  if (normalizedCategory.includes('study')) return 'book-outline';
+  if (normalizedCategory.includes('learn')) return 'code-slash-outline';
+  if (normalizedCategory.includes('work')) return 'briefcase-outline';
+  if (normalizedCategory.includes('personal')) return 'person-outline';
+  if (normalizedCategory.includes('health')) return 'fitness-outline';
+  if (normalizedCategory.includes('shop')) return 'cart-outline';
+  if (normalizedCategory.includes('home')) return 'home-outline';
+
+  return 'clipboard-outline';
+};
+
+const getTaskTime = (task: Task) => {
+  if (!task.dueDate) {
+    return 'No due time';
+  }
+
+  return task.dueDate.toDate().toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
 export default function HomeScreen() {
   const { colors, theme } = useTaskNovaTheme();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [greeting, setGreeting] = useState(getGreeting);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const timer = setInterval(() => setGreeting(getGreeting()), 60000);
@@ -78,18 +91,56 @@ export default function HomeScreen() {
     return () => clearInterval(timer);
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+
+      const loadTasks = async () => {
+        setLoading(true);
+
+        try {
+          const data = await getTasks();
+
+          if (isActive) {
+            setTasks(data);
+          }
+        } catch {
+          if (isActive) {
+            Alert.alert(
+              'Unable to load tasks',
+              'Please check your internet connection and try again.',
+            );
+          }
+        } finally {
+          if (isActive) {
+            setLoading(false);
+          }
+        }
+      };
+
+      void loadTasks();
+
+      return () => {
+        isActive = false;
+      };
+    }, []),
+  );
+
   const isDark = theme === 'dark';
+
   const glassProps = {
     blurTarget,
     blurMethod: 'dimezisBlurViewSdk31Plus' as const,
     intensity: 40,
     tint: isDark ? ('dark' as const) : ('light' as const),
   };
+
   const glassFill = {
     backgroundColor: isDark
       ? 'rgba(255, 255, 255, 0.08)'
       : 'rgba(255, 255, 255, 0.25)',
   };
+
   const compact = height < 750;
   const veryCompact = height < 680;
   const horizontalPadding = width < 380 ? 15 : 20;
@@ -101,9 +152,10 @@ export default function HomeScreen() {
     return tasks.filter(
       task =>
         task.title.toLowerCase().includes(query) ||
-        task.category.toLowerCase().includes(query),
+        task.category.toLowerCase().includes(query) ||
+        task.description.toLowerCase().includes(query),
     );
-  }, [searchQuery]);
+  }, [searchQuery, tasks]);
 
   const completedCount = tasks.filter(task => task.completed).length;
 
@@ -213,6 +265,7 @@ export default function HomeScreen() {
               colors={['rgba(255, 255, 255, 0.7)', 'rgba(255, 255, 255, 0)']}
               style={styles.clockShine}
             />
+
             <View style={styles.clockHeader}>
               <View style={styles.clockLabel}>
                 <Ionicons
@@ -304,23 +357,38 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.statsRow}>
-          {stats.map(item => (
-            <View key={item.label} style={[styles.shadow, styles.statShadow]}>
-              <BlurView {...glassProps} style={[styles.statCard, glassFill]}>
-                <View style={styles.statContent}>
-                  <Ionicons name={item.icon} size={21} color={item.color} />
-                  <Text style={[styles.statNumber, { color: colors.text }]}>
-                    {item.number}
-                  </Text>
+          {loading
+            ? [1, 2, 3].map(item => (
+                <View key={item} style={[styles.shadow, styles.statShadow]}>
+                  <BlurView {...glassProps} style={[styles.statCard, glassFill]}>
+                    <Skeleton width={55} height={25} borderRadius={7} />
+                    <Skeleton
+                      width={38}
+                      height={12}
+                      borderRadius={5}
+                      style={styles.statSkeletonLabel}
+                    />
+                  </BlurView>
                 </View>
-                <Text
-                  style={[styles.statLabel, { color: colors.textSecondary }]}
-                >
-                  {item.label}
-                </Text>
-              </BlurView>
-            </View>
-          ))}
+              ))
+            : stats.map(item => (
+                <View key={item.label} style={[styles.shadow, styles.statShadow]}>
+                  <BlurView {...glassProps} style={[styles.statCard, glassFill]}>
+                    <View style={styles.statContent}>
+                      <Ionicons name={item.icon} size={21} color={item.color} />
+                      <Text style={[styles.statNumber, { color: colors.text }]}>
+                        {item.number}
+                      </Text>
+                    </View>
+
+                    <Text
+                      style={[styles.statLabel, { color: colors.textSecondary }]}
+                    >
+                      {item.label}
+                    </Text>
+                  </BlurView>
+                </View>
+              ))}
         </View>
 
         <View style={styles.taskHeader}>
@@ -336,7 +404,25 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.taskPreview}>
-          {previewTask ? (
+          {loading ? (
+            <View style={[styles.shadow, styles.taskShadow]}>
+              <BlurView {...glassProps} style={[styles.taskCard, glassFill]}>
+                <Skeleton width={44} height={44} borderRadius={14} />
+
+                <View style={styles.taskSkeletonDetails}>
+                  <Skeleton width="75%" height={14} borderRadius={5} />
+                  <Skeleton
+                    width="55%"
+                    height={11}
+                    borderRadius={5}
+                    style={styles.taskSkeletonTime}
+                  />
+                </View>
+
+                <Skeleton width={18} height={18} borderRadius={6} />
+              </BlurView>
+            </View>
+          ) : previewTask ? (
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={() => router.push('/tasks')}
@@ -350,7 +436,7 @@ export default function HomeScreen() {
                     ]}
                   >
                     <Ionicons
-                      name={previewTask.icon}
+                      name={getCategoryIcon(previewTask.category)}
                       size={22}
                       color={colors.primary}
                     />
@@ -363,10 +449,11 @@ export default function HomeScreen() {
                     >
                       {previewTask.title}
                     </Text>
+
                     <Text
                       style={[styles.taskTime, { color: colors.textSecondary }]}
                     >
-                      {previewTask.time} · {previewTask.category}
+                      {getTaskTime(previewTask)} · {previewTask.category}
                     </Text>
                   </View>
 
@@ -380,7 +467,9 @@ export default function HomeScreen() {
             </TouchableOpacity>
           ) : (
             <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
-              No matching tasks found.
+              {searchQuery.trim()
+                ? 'No matching tasks found.'
+                : 'No tasks yet. Add a task to get started.'}
             </Text>
           )}
         </View>
@@ -582,6 +671,9 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginTop: 4,
   },
+  statSkeletonLabel: {
+    marginTop: 4,
+  },
   taskHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -612,6 +704,13 @@ const styles = StyleSheet.create({
   taskDetails: {
     flex: 1,
     marginHorizontal: 12,
+  },
+  taskSkeletonDetails: {
+    flex: 1,
+    marginHorizontal: 12,
+  },
+  taskSkeletonTime: {
+    marginTop: 7,
   },
   taskTitle: {
     fontSize: 14,

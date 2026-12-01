@@ -1,4 +1,7 @@
 import * as Notifications from 'expo-notifications';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const NOTIFICATION_PREFERENCE_KEY = 'tasknova_task_reminders';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -8,6 +11,21 @@ Notifications.setNotificationHandler({
     shouldSetBadge: false,
   }),
 });
+
+export const getTaskRemindersEnabled = async () => {
+  const preference = await AsyncStorage.getItem(
+    NOTIFICATION_PREFERENCE_KEY
+  );
+
+  return preference === null ? true : preference === 'true';
+};
+
+export const setTaskRemindersEnabled = async (enabled: boolean) => {
+  await AsyncStorage.setItem(
+    NOTIFICATION_PREFERENCE_KEY,
+    String(enabled)
+  );
+};
 
 export const requestNotificationPermission = async () => {
   const { status: existingStatus } =
@@ -40,6 +58,23 @@ export const cancelTaskNotification = async (taskId: string) => {
   );
 };
 
+export const cancelAllTaskNotifications = async () => {
+  const scheduledNotifications =
+    await Notifications.getAllScheduledNotificationsAsync();
+
+  const taskNotifications = scheduledNotifications.filter(
+    notification => notification.content.data?.taskId
+  );
+
+  await Promise.all(
+    taskNotifications.map(notification =>
+      Notifications.cancelScheduledNotificationAsync(
+        notification.identifier
+      )
+    )
+  );
+};
+
 export const scheduleTaskNotification = async (
   taskId: string,
   title: string,
@@ -47,7 +82,9 @@ export const scheduleTaskNotification = async (
 ) => {
   await cancelTaskNotification(taskId);
 
-  if (!dueDate || dueDate.getTime() <= Date.now()) {
+  const remindersEnabled = await getTaskRemindersEnabled();
+
+  if (!remindersEnabled || !dueDate || dueDate.getTime() <= Date.now()) {
     return;
   }
 

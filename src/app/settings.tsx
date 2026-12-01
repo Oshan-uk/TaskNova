@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   ScrollView,
@@ -12,6 +12,14 @@ import {
 
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 import { useAuth } from '@/contexts/auth-context';
+import {
+  cancelAllTaskNotifications,
+  getTaskRemindersEnabled,
+  requestNotificationPermission,
+  scheduleTaskNotification,
+  setTaskRemindersEnabled,
+} from '@/services/notification.service';
+import { getTasks } from '@/services/task.service';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -21,8 +29,76 @@ export default function SettingsScreen() {
 
   const [taskReminders, setTaskReminders] = useState(true);
   const [dailySummary, setDailySummary] = useState(false);
+  const [loadingPreference, setLoadingPreference] = useState(true);
 
   const isDark = theme === 'dark';
+
+  useEffect(() => {
+    const loadPreferences = async () => {
+      try {
+        const enabled = await getTaskRemindersEnabled();
+        setTaskReminders(enabled);
+      } catch (error) {
+        console.error('Unable to load notification preferences:', error);
+      } finally {
+        setLoadingPreference(false);
+      }
+    };
+
+    loadPreferences();
+  }, []);
+
+  const handleTaskRemindersChange = async (enabled: boolean) => {
+    try {
+      if (enabled) {
+        const permissionGranted = await requestNotificationPermission();
+
+        if (!permissionGranted) {
+          Alert.alert(
+            'Permission required',
+            'Please allow notifications in your device settings to receive task reminders.'
+          );
+          return;
+        }
+
+        await setTaskRemindersEnabled(true);
+        setTaskReminders(true);
+
+        const tasks = await getTasks();
+
+        for (const task of tasks) {
+          if (!task.completed && task.dueDate) {
+            await scheduleTaskNotification(
+              task.id,
+              task.title,
+              task.dueDate.toDate()
+            );
+          }
+        }
+
+        Alert.alert(
+          'Reminders enabled',
+          'Task reminders are now enabled.'
+        );
+      } else {
+        await setTaskRemindersEnabled(false);
+        await cancelAllTaskNotifications();
+        setTaskReminders(false);
+
+        Alert.alert(
+          'Reminders disabled',
+          'All scheduled task reminders have been cancelled.'
+        );
+      }
+    } catch (error) {
+      console.error('Unable to update task reminders:', error);
+
+      Alert.alert(
+        'Notification error',
+        'Unable to update notification preferences. Please try again.'
+      );
+    }
+  };
 
   const themeOptions: {
     value: ThemeMode;
@@ -33,13 +109,6 @@ export default function SettingsScreen() {
     { value: 'dark', label: 'Dark', icon: 'moon-outline' },
     { value: 'system', label: 'System', icon: 'phone-portrait-outline' },
   ];
-
-  const showNotificationInfo = () => {
-    Alert.alert(
-      'Notification preferences',
-      'These preferences currently control the settings interface. Actual device notifications will be connected separately.'
-    );
-  };
 
   return (
     <ScrollView
@@ -187,7 +256,8 @@ export default function SettingsScreen() {
 
             <Switch
               value={taskReminders}
-              onValueChange={setTaskReminders}
+              onValueChange={handleTaskRemindersChange}
+              disabled={loadingPreference}
               trackColor={{
                 false: colors.backgroundSelected,
                 true: colors.primary,
@@ -230,11 +300,9 @@ export default function SettingsScreen() {
             />
           </View>
 
-          <Pressable onPress={showNotificationInfo}>
-            <Text style={[styles.infoText, { color: colors.textSecondary }]}>
-              Notification preferences are not connected to device notifications yet.
-            </Text>
-          </Pressable>
+          <Text style={[styles.infoText, { color: colors.textSecondary }]}>
+            Task reminders are connected to your device notifications. Daily summary is not available yet.
+          </Text>
         </View>
       </View>
 
@@ -340,15 +408,15 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   scrollContent: {
-  paddingHorizontal: 20,
-  paddingTop: 42,
-  paddingBottom: 110,
+    paddingHorizontal: 20,
+    paddingTop: 42,
+    paddingBottom: 110,
   },
   header: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  marginBottom: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 32,
   },
   title: {
     fontSize: 29,

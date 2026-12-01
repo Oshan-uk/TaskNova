@@ -14,7 +14,11 @@ import { useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Skeleton from '@/components/Skeleton';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
-import { getTasks, type Task } from '@/services/task.service';
+import {
+  getTasks,
+  updateTask,
+  type Task,
+} from '@/services/task.service';
 
 export default function TasksScreen() {
   const { colors } = useTaskNovaTheme();
@@ -41,6 +45,27 @@ export default function TasksScreen() {
       setLoading(false);
     }
   }, []);
+
+  const toggleTaskCompletion = async (task: Task) => {
+    try {
+      await updateTask(task.id, {
+        completed: !task.completed,
+      });
+
+      setTasks(previous =>
+        previous.map(item =>
+          item.id === task.id
+            ? { ...item, completed: !item.completed }
+            : item
+        )
+      );
+    } catch (error) {
+      Alert.alert(
+        'Unable to Update Task',
+        error instanceof Error ? error.message : 'Please try again.'
+      );
+    }
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -275,6 +300,37 @@ export default function TasksScreen() {
               </Text>
             </View>
           </View>
+
+          <Pressable
+            onPress={() => toggleTaskCompletion(item)}
+            style={[
+              styles.completionButton,
+              {
+                backgroundColor: item.completed
+                  ? colors.backgroundSelected
+                  : colors.primary,
+              },
+            ]}
+          >
+            <Ionicons
+              name={
+                item.completed
+                  ? 'refresh-outline'
+                  : 'checkmark-circle-outline'
+              }
+              size={17}
+              color={item.completed ? colors.primary : '#FFFFFF'}
+            />
+
+            <Text
+              style={[
+                styles.completionButtonText,
+                { color: item.completed ? colors.primary : '#FFFFFF' },
+              ]}
+            >
+              {item.completed ? 'Mark as Pending' : 'Mark as Completed'}
+            </Text>
+          </Pressable>
         </View>
       </View>
     );
@@ -815,6 +871,19 @@ const styles = StyleSheet.create({
   priorityText: {
     fontSize: 10,
     fontWeight: '700',
+  },
+  completionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 11,
+    borderRadius: 12,
+    marginTop: 15,
+  },
+  completionButtonText: {
+    fontSize: 12,
+    fontWeight: '800',
   },
   emptyContainer: {
     alignItems: 'center',

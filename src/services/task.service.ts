@@ -86,7 +86,7 @@ export const getTasks = async (): Promise<Task[]> => {
 
 export const updateTask = async (
   taskId: string,
-  taskData: Partial<TaskInput>
+  taskData: Partial<TaskInput> & { completed?: boolean }
 ) => {
   const user = auth.currentUser;
 

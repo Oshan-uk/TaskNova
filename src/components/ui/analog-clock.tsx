@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, {
   Circle,
+  Defs,
+  Ellipse,
+  G,
   Line,
+  LinearGradient,
+  Path,
+  RadialGradient,
+  Stop,
   Text as SvgText,
 } from 'react-native-svg';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
@@ -11,45 +18,39 @@ type AnalogClockProps = {
   size?: number;
 };
 
-export default function AnalogClock({ size = 150 }: AnalogClockProps) {
+const C = 100;
+
+const HOUR_HAND = 'M96 114 L97 100 L96.5 62 L100 50 L103.5 62 L103 100 L104 114 Q100 117 96 114 Z';
+const MINUTE_HAND = 'M97 118 L98 100 L98.2 36 L100 24 L101.8 36 L102 100 L103 118 Q100 120 97 118 Z';
+const SECOND_HAND = 'M99.1 126 L99.65 20 L100.35 20 L100.9 126 Z';
+
+export default function AnalogClock({ size = 220 }: AnalogClockProps) {
   const { colors, theme } = useTaskNovaTheme();
-  const [now, setNow] = useState(new Date());
+  const [time, setTime] = useState(() => new Date());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setNow(new Date());
+      setTime(new Date());
     }, 50);
 
     return () => clearInterval(timer);
   }, []);
 
-  const center = size / 2;
-  const radius = size * 0.43;
+  const seconds = time.getSeconds() + time.getMilliseconds() / 1000;
+  const minutes = time.getMinutes() + seconds / 60;
+  const hours = (time.getHours() % 12) + minutes / 60;
 
-  const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-  const minutes = now.getMinutes() + seconds / 60;
-  const hours = (now.getHours() % 12) + minutes / 60;
+  const rotate = (angle: number) => `rotate(${angle} ${C} ${C})`;
+  const shadow = (angle: number, offset: number) =>
+    `translate(${offset} ${offset * 1.5}) ${rotate(angle)}`;
 
-  const getPoint = (value: number, length: number) => {
-    const angle = (value * 30 - 90) * (Math.PI / 180);
-
-    return {
-      x: center + Math.cos(angle) * length,
-      y: center + Math.sin(angle) * length,
-    };
-  };
-
-  const hourPoint = getPoint(hours, radius * 0.48);
-  const minutePoint = getPoint(minutes / 5, radius * 0.68);
-  const secondPoint = getPoint(seconds / 5, radius * 0.78);
-
-  const timeText = now.toLocaleTimeString([], {
+  const timeText = time.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
   });
 
-  const dateText = now.toLocaleDateString([], {
+  const dateText = time.toLocaleDateString([], {
     weekday: 'long',
     month: 'short',
     day: 'numeric',
@@ -57,61 +58,71 @@ export default function AnalogClock({ size = 150 }: AnalogClockProps) {
 
   return (
     <View style={styles.container}>
-      <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <Circle
-          cx={center}
-          cy={center}
-          r={radius}
-          fill={colors.backgroundElement}
-          fillOpacity={theme === 'dark' ? 0.55 : 0.7}
-          stroke={colors.glassBorder}
-          strokeWidth={1.5}
-        />
+      <Svg width={size} height={size} viewBox="0 0 200 200">
+        <Defs>
+          <LinearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor="#ffffff" />
+            <Stop offset="0.25" stopColor="#b9bec6" />
+            <Stop offset="0.5" stopColor="#f1f3f5" />
+            <Stop offset="0.75" stopColor="#7d838d" />
+            <Stop offset="1" stopColor="#d5d9de" />
+          </LinearGradient>
+          <LinearGradient id="innerBezel" x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor="#5f656e" />
+            <Stop offset="0.5" stopColor="#c9cdd3" />
+            <Stop offset="1" stopColor="#ffffff" />
+          </LinearGradient>
+          <RadialGradient id="face" cx="100" cy="85" r="105" gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor="#f6efff" />
+            <Stop offset="0.7" stopColor="#e6d6fa" />
+            <Stop offset="1" stopColor="#cbb2ec" />
+          </RadialGradient>
+          <RadialGradient id="cap" cx="98" cy="97" r="9" gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor="#ffffff" />
+            <Stop offset="0.5" stopColor="#b9bec6" />
+            <Stop offset="1" stopColor="#4d525a" />
+          </RadialGradient>
+          <LinearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+            <Stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+          </LinearGradient>
+        </Defs>
 
-        <Circle
-          cx={center}
-          cy={center}
-          r={radius * 0.91}
-          fill="none"
-          stroke={colors.glow}
-          strokeOpacity={0.35}
-          strokeWidth={1}
-        />
+        <Circle cx={C} cy={C} r={98} fill="url(#bezel)" />
+        <Circle cx={C} cy={C} r={97.5} fill="none" stroke="#6b7079" strokeWidth={1} />
+        <Circle cx={C} cy={C} r={90} fill="url(#innerBezel)" />
+        <Circle cx={C} cy={C} r={86} fill="url(#face)" />
+        <Circle cx={C} cy={C} r={86} fill="none" stroke="#000000" strokeOpacity={0.18} strokeWidth={1.5} />
 
-        {Array.from({ length: 60 }, (_, index) => {
-          const angle = (index * 6 - 90) * (Math.PI / 180);
-          const isMajor = index % 5 === 0;
-          const outer = radius * 0.86;
-          const inner = radius * (isMajor ? 0.76 : 0.82);
+        {Array.from({ length: 60 }, (_, i) => {
+          const isHour = i % 5 === 0;
 
           return (
             <Line
-              key={index}
-              x1={center + Math.cos(angle) * inner}
-              y1={center + Math.sin(angle) * inner}
-              x2={center + Math.cos(angle) * outer}
-              y2={center + Math.sin(angle) * outer}
-              stroke={isMajor ? colors.primary : colors.textSecondary}
-              strokeWidth={isMajor ? 2 : 1}
-              strokeLinecap="round"
-              opacity={isMajor ? 1 : 0.45}
+              key={i}
+              x1={C}
+              y1={18}
+              x2={C}
+              y2={isHour ? 27 : 22}
+              stroke="#1c1e22"
+              strokeWidth={isHour ? 2.6 : 0.8}
+              transform={rotate(i * 6)}
             />
           );
         })}
 
-        {Array.from({ length: 12 }, (_, index) => {
-          const angle = (index * 30 - 90) * (Math.PI / 180);
-          const number = index === 0 ? 12 : index;
-          const distance = radius * 0.65;
+        {Array.from({ length: 12 }, (_, i) => {
+          const number = i + 1;
+          const angle = (number * 30 - 90) * (Math.PI / 180);
 
           return (
             <SvgText
               key={number}
-              x={center + Math.cos(angle) * distance}
-              y={center + Math.sin(angle) * distance + size * 0.025}
-              fill={colors.text}
-              fontSize={size * 0.075}
-              fontWeight="600"
+              x={C + Math.cos(angle) * 61}
+              y={C + Math.sin(angle) * 61 + 5.5}
+              fill="#1c1e22"
+              fontSize={16}
+              fontWeight="700"
               textAnchor="middle"
             >
               {number}
@@ -119,58 +130,39 @@ export default function AnalogClock({ size = 150 }: AnalogClockProps) {
           );
         })}
 
-        <Line
-          x1={center}
-          y1={center}
-          x2={hourPoint.x}
-          y2={hourPoint.y}
-          stroke={colors.text}
-          strokeWidth={size * 0.035}
-          strokeLinecap="round"
-        />
+        <Path d={HOUR_HAND} fill="#000000" fillOpacity={0.2} transform={shadow(hours * 30, 1.5)} />
+        <Path d={HOUR_HAND} fill="#1c1e22" transform={rotate(hours * 30)} />
 
-        <Line
-          x1={center}
-          y1={center}
-          x2={minutePoint.x}
-          y2={minutePoint.y}
-          stroke={colors.primary}
-          strokeWidth={size * 0.022}
-          strokeLinecap="round"
-        />
+        <Path d={MINUTE_HAND} fill="#000000" fillOpacity={0.18} transform={shadow(minutes * 6, 2.5)} />
+        <Path d={MINUTE_HAND} fill="#2b2e34" transform={rotate(minutes * 6)} />
 
-        <Line
-          x1={center}
-          y1={center}
-          x2={secondPoint.x}
-          y2={secondPoint.y}
-          stroke={colors.danger}
-          strokeWidth={size * 0.009}
-          strokeLinecap="round"
-        />
+        <Path d={SECOND_HAND} fill="#000000" fillOpacity={0.15} transform={shadow(seconds * 6, 3.5)} />
+        <G transform={rotate(seconds * 6)}>
+          <Path d={SECOND_HAND} fill="#c8102e" />
+          <Circle cx={C} cy={118} r={3.5} fill="#c8102e" />
+        </G>
 
-        <Circle
-          cx={center}
-          cy={center}
-          r={size * 0.035}
-          fill={colors.primary}
-        />
+        <Circle cx={C} cy={C} r={6.5} fill="url(#cap)" />
+        <Circle cx={C} cy={C} r={2} fill="#c8102e" />
 
-        <Circle
-          cx={center}
-          cy={center}
-          r={size * 0.012}
-          fill={colors.backgroundElement}
-        />
+        <Ellipse cx={C} cy={58} rx={66} ry={40} fill="url(#glass)" opacity={0.45} />
       </Svg>
 
-      <Text style={[styles.time, { color: colors.text }]}>
-        {timeText}
-      </Text>
-
-      <Text style={[styles.date, { color: colors.textSecondary }]}>
-        {dateText}
-      </Text>
+      <View
+        style={[
+          styles.digital,
+          {
+            backgroundColor: colors.background,
+            boxShadow:
+              theme === 'dark'
+                ? '-5px -5px 12px rgba(255,255,255,0.07), 6px 6px 14px rgba(0,0,0,0.6)'
+                : '-6px -6px 12px rgba(255,255,255,0.95), 6px 6px 14px rgba(120,135,160,0.35)',
+          },
+        ]}
+      >
+        <Text style={[styles.time, { color: colors.text }]}>{timeText}</Text>
+        <Text style={[styles.date, { color: colors.textSecondary }]}>{dateText}</Text>
+      </View>
     </View>
   );
 }
@@ -180,15 +172,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  digital: {
+    marginTop: 22,
+    paddingVertical: 12,
+    paddingHorizontal: 28,
+    borderRadius: 22,
+    alignItems: 'center',
+  },
   time: {
-    fontSize: 19,
+    fontSize: 26,
     fontWeight: '700',
-    marginTop: 8,
-    letterSpacing: 1,
+    letterSpacing: 1.5,
+    fontVariant: ['tabular-nums'],
   },
   date: {
-    fontSize: 11,
-    fontWeight: '500',
-    marginTop: 3,
+    fontSize: 13,
+    marginTop: 4,
   },
 });

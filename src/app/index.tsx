@@ -27,20 +27,26 @@ import AnalogClock from '@/components/ui/analog-clock';
 import Skeleton from '@/components/Skeleton';
 import { getTasks, Task } from '@/services/task.service';
 
-const lightGradient = ['#DDD6FE', '#E0E7FF', '#FBCFE8', '#BFDBFE'] as const;
+const lightGradient = [
+  '#C4B5FD',
+  '#DDD6FE',
+  '#E0E7FF',
+  '#F5D0E8',
+  '#BFDBFE',
+] as const;
 
-const darkGradient = ['#2E1065', '#1E1B4B', '#0F172A', '#4C1D95'] as const;
+const darkGradient = [
+  '#39245F',
+  '#292344',
+  '#252B49',
+  '#45336B',
+] as const;
 
 const getGreeting = () => {
   const hour = new Date().getHours();
 
-  if (hour < 12) {
-    return 'Good Morning';
-  }
-
-  if (hour < 17) {
-    return 'Good Afternoon';
-  }
+  if (hour < 12) return 'Good Morning';
+  if (hour < 17) return 'Good Afternoon';
 
   return 'Good Evening';
 };
@@ -64,9 +70,7 @@ const getCategoryIcon = (
 };
 
 const getTaskTime = (task: Task) => {
-  if (!task.dueDate) {
-    return 'No due time';
-  }
+  if (!task.dueDate) return 'No due time';
 
   return task.dueDate.toDate().toLocaleTimeString([], {
     hour: '2-digit',
@@ -78,12 +82,40 @@ export default function HomeScreen() {
   const { colors, theme } = useTaskNovaTheme();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [greeting, setGreeting] = useState(getGreeting);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const isDark = theme === 'dark';
+
+  const glassProps = {
+    blurTarget,
+    blurMethod: 'dimezisBlurViewSdk31Plus' as const,
+    intensity: 75,
+    tint: isDark ? ('dark' as const) : ('light' as const),
+  };
+
+  const glassFill = {
+    backgroundColor: isDark
+      ? 'rgba(75, 60, 110, 0.22)'
+      : 'rgba(255, 255, 255, 0.22)',
+    borderWidth: 1,
+    borderColor: isDark
+      ? 'rgba(220, 205, 255, 0.28)'
+      : 'rgba(255, 255, 255, 0.75)',
+  };
+
+  const glassShadow = {
+    shadowColor: isDark ? '#080611' : '#514078',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: isDark ? 0.3 : 0.16,
+    shadowRadius: 18,
+    elevation: 7,
+  };
 
   useEffect(() => {
     const timer = setInterval(() => setGreeting(getGreeting()), 60000);
@@ -126,21 +158,6 @@ export default function HomeScreen() {
     }, []),
   );
 
-  const isDark = theme === 'dark';
-
-  const glassProps = {
-    blurTarget,
-    blurMethod: 'dimezisBlurViewSdk31Plus' as const,
-    intensity: 40,
-    tint: isDark ? ('dark' as const) : ('light' as const),
-  };
-
-  const glassFill = {
-    backgroundColor: isDark
-      ? 'rgba(255, 255, 255, 0.08)'
-      : 'rgba(255, 255, 255, 0.25)',
-  };
-
   const compact = height < 750;
   const veryCompact = height < 680;
   const horizontalPadding = width < 380 ? 15 : 20;
@@ -182,10 +199,26 @@ export default function HomeScreen() {
 
   const previewTask = filteredTasks[0];
 
+  const glassBorder = isDark
+    ? 'rgba(220, 205, 255, 0.36)'
+    : 'rgba(255, 255, 255, 0.9)';
+
+  const shineColors: [string, string, ...string[]] = isDark
+  ? [
+      'rgba(220, 205, 255, 0.22)',
+      'rgba(220, 205, 255, 0.07)',
+      'rgba(220, 205, 255, 0)',
+    ]
+  : [
+      'rgba(255, 255, 255, 0.88)',
+      'rgba(255, 255, 255, 0.3)',
+      'rgba(255, 255, 255, 0)',
+    ];
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <StatusBar
-        barStyle={theme === 'dark' ? 'light-content' : 'dark-content'}
+        barStyle={isDark ? 'light-content' : 'dark-content'}
       />
 
       <BlurTargetView ref={blurTarget} style={StyleSheet.absoluteFill}>
@@ -237,16 +270,23 @@ export default function HomeScreen() {
             accessibilityLabel="Open profile"
             onPress={() => router.push('/profile')}
           >
-            <View style={[styles.shadow, styles.profileShadow]}>
+            <View style={[styles.shadow, styles.profileShadow, glassShadow]}>
               <BlurView
                 {...glassProps}
                 style={[styles.profileButton, glassFill]}
               >
+                <LinearGradient
+                  pointerEvents="none"
+                  colors={shineColors}
+                  style={styles.smallShine}
+                />
+
                 <Ionicons
                   name="person-outline"
                   size={21}
                   color={colors.primary}
                 />
+
                 <View
                   style={[
                     styles.onlineDot,
@@ -258,11 +298,18 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        <View style={[styles.shadow, styles.clockShadow]}>
-          <BlurView {...glassProps} style={[styles.clockCard, glassFill]}>
+        <View style={[styles.shadow, styles.clockShadow, glassShadow]}>
+          <BlurView
+            {...glassProps}
+            style={[
+              styles.clockCard,
+              glassFill,
+              { borderColor: glassBorder },
+            ]}
+          >
             <LinearGradient
               pointerEvents="none"
-              colors={['rgba(255, 255, 255, 0.7)', 'rgba(255, 255, 255, 0)']}
+              colors={shineColors}
               style={styles.clockShine}
             />
 
@@ -273,6 +320,7 @@ export default function HomeScreen() {
                   size={14}
                   color={colors.primary}
                 />
+
                 <Text
                   style={[styles.labelText, { color: colors.textSecondary }]}
                 >
@@ -283,12 +331,18 @@ export default function HomeScreen() {
               <View
                 style={[
                   styles.liveBadge,
-                  { backgroundColor: colors.backgroundSelected },
+                  {
+                    backgroundColor: isDark
+                      ? 'rgba(101, 201, 154, 0.16)'
+                      : 'rgba(85, 185, 138, 0.14)',
+                    borderColor: 'rgba(101, 201, 154, 0.25)',
+                  },
                 ]}
               >
                 <View
                   style={[styles.liveDot, { backgroundColor: colors.success }]}
                 />
+
                 <Text style={[styles.liveText, { color: colors.success }]}>
                   LIVE
                 </Text>
@@ -299,7 +353,7 @@ export default function HomeScreen() {
           </BlurView>
         </View>
 
-        <View style={[styles.shadow, styles.searchShadow]}>
+        <View style={[styles.shadow, styles.searchShadow, glassShadow]}>
           <BlurView {...glassProps} style={[styles.searchBox, glassFill]}>
             <Ionicons
               name="search-outline"
@@ -342,7 +396,12 @@ export default function HomeScreen() {
           <View
             style={[
               styles.todayBadge,
-              { backgroundColor: colors.backgroundSelected },
+              {
+                backgroundColor: isDark
+                  ? 'rgba(170, 145, 255, 0.18)'
+                  : 'rgba(121, 82, 214, 0.12)',
+                borderColor: glassBorder,
+              },
             ]}
           >
             <Ionicons
@@ -350,6 +409,7 @@ export default function HomeScreen() {
               size={12}
               color={colors.primary}
             />
+
             <Text style={[styles.todayText, { color: colors.primary }]}>
               Today
             </Text>
@@ -359,9 +419,16 @@ export default function HomeScreen() {
         <View style={styles.statsRow}>
           {loading
             ? [1, 2, 3].map(item => (
-                <View key={item} style={[styles.shadow, styles.statShadow]}>
-                  <BlurView {...glassProps} style={[styles.statCard, glassFill]}>
+                <View
+                  key={item}
+                  style={[styles.shadow, styles.statShadow, glassShadow]}
+                >
+                  <BlurView
+                    {...glassProps}
+                    style={[styles.statCard, glassFill]}
+                  >
                     <Skeleton width={55} height={25} borderRadius={7} />
+
                     <Skeleton
                       width={38}
                       height={12}
@@ -372,10 +439,27 @@ export default function HomeScreen() {
                 </View>
               ))
             : stats.map(item => (
-                <View key={item.label} style={[styles.shadow, styles.statShadow]}>
-                  <BlurView {...glassProps} style={[styles.statCard, glassFill]}>
+                <View
+                  key={item.label}
+                  style={[styles.shadow, styles.statShadow, glassShadow]}
+                >
+                  <BlurView
+                    {...glassProps}
+                    style={[styles.statCard, glassFill]}
+                  >
+                    <LinearGradient
+                      pointerEvents="none"
+                      colors={shineColors}
+                      style={styles.cardShine}
+                    />
+
                     <View style={styles.statContent}>
-                      <Ionicons name={item.icon} size={21} color={item.color} />
+                      <Ionicons
+                        name={item.icon}
+                        size={21}
+                        color={item.color}
+                      />
+
                       <Text style={[styles.statNumber, { color: colors.text }]}>
                         {item.number}
                       </Text>
@@ -405,12 +489,13 @@ export default function HomeScreen() {
 
         <View style={styles.taskPreview}>
           {loading ? (
-            <View style={[styles.shadow, styles.taskShadow]}>
+            <View style={[styles.shadow, styles.taskShadow, glassShadow]}>
               <BlurView {...glassProps} style={[styles.taskCard, glassFill]}>
                 <Skeleton width={44} height={44} borderRadius={14} />
 
                 <View style={styles.taskSkeletonDetails}>
                   <Skeleton width="75%" height={14} borderRadius={5} />
+
                   <Skeleton
                     width="55%"
                     height={11}
@@ -427,12 +512,23 @@ export default function HomeScreen() {
               activeOpacity={0.8}
               onPress={() => router.push('/tasks')}
             >
-              <View style={[styles.shadow, styles.taskShadow]}>
+              <View style={[styles.shadow, styles.taskShadow, glassShadow]}>
                 <BlurView {...glassProps} style={[styles.taskCard, glassFill]}>
+                  <LinearGradient
+                    pointerEvents="none"
+                    colors={shineColors}
+                    style={styles.cardShine}
+                  />
+
                   <View
                     style={[
                       styles.taskIcon,
-                      { backgroundColor: colors.backgroundSelected },
+                      {
+                        backgroundColor: isDark
+                          ? 'rgba(170, 145, 255, 0.2)'
+                          : 'rgba(121, 82, 214, 0.12)',
+                        borderColor: glassBorder,
+                      },
                     ]}
                   >
                     <Ionicons
@@ -487,7 +583,11 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   shadow: {
-    boxShadow: '0px 8px 20px rgba(46, 16, 101, 0.22)',
+    shadowColor: '#24153F',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.2,
+    shadowRadius: 18,
+    elevation: 7,
   },
   profileShadow: {
     borderRadius: 15,
@@ -495,7 +595,6 @@ const styles = StyleSheet.create({
   clockShadow: {
     borderRadius: 26,
     marginBottom: 20,
-    boxShadow: '0px 14px 28px rgba(46, 16, 101, 0.4)',
   },
   searchShadow: {
     borderRadius: 14,
@@ -550,6 +649,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  smallShine: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 25,
+  },
   onlineDot: {
     position: 'absolute',
     right: 6,
@@ -560,8 +666,6 @@ const styles = StyleSheet.create({
   },
   clockCard: {
     overflow: 'hidden',
-    borderWidth: 4,
-    borderColor: '#7C3AED',
     alignItems: 'center',
     padding: 16,
     borderRadius: 26,
@@ -571,7 +675,7 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: 70,
+    height: 100,
   },
   clockHeader: {
     width: '100%',
@@ -594,6 +698,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: 7,
     paddingVertical: 3,
@@ -610,7 +715,7 @@ const styles = StyleSheet.create({
   },
   searchBox: {
     overflow: 'hidden',
-    minHeight: 41,
+    minHeight: 45,
     borderRadius: 14,
     flexDirection: 'row',
     alignItems: 'center',
@@ -636,6 +741,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    borderWidth: 1,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -656,6 +762,13 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 8,
     borderRadius: 20,
+  },
+  cardShine: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 48,
   },
   statContent: {
     flexDirection: 'row',
@@ -697,6 +810,7 @@ const styles = StyleSheet.create({
   taskIcon: {
     width: 44,
     height: 44,
+    borderWidth: 1,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',

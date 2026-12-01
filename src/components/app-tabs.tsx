@@ -36,14 +36,14 @@ const createTabIcon = (name: IconName) =>
 
 export default function AppTabs() {
   const insets = useSafeAreaInsets();
-  const { colors } = useTaskNovaTheme();
+  const { colors, theme } = useTaskNovaTheme();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarActiveTintColor: theme === 'dark' ? '#000000' : colors.primary,
+        tabBarInactiveTintColor: theme === 'dark' ? '#000000' : colors.textSecondary,
         tabBarStyle: {
           position: 'absolute',
           bottom: insets.bottom + 16,

@@ -60,8 +60,14 @@ export default function AddScreen() {
   const [category, setCategory] = useState('Personal');
   const [priority, setPriority] = useState('Medium');
   const [dueDate, setDueDate] = useState<Date | null>(null);
+  const [dueTime, setDueTime] = useState(() => {
+    const time = new Date();
+    time.setHours(9, 0, 0, 0);
+    return time;
+  });
   const [selectedDate, setSelectedDate] = useState('No Date');
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showTimePicker, setShowTimePicker] = useState(false);
   const [saving, setSaving] = useState(false);
   const [loadingTask, setLoadingTask] = useState(Boolean(id));
 
@@ -90,6 +96,11 @@ export default function AddScreen() {
         const date = task.dueDate?.toDate() ?? null;
 
         setDueDate(date);
+
+        if (date) {
+          setDueTime(new Date(date));
+        }
+
         setSelectedDate(date ? 'Custom Date' : 'No Date');
       } catch {
         Alert.alert('Error', 'Unable to load this task.');
@@ -126,11 +137,31 @@ export default function AddScreen() {
     }
   };
 
+  const handleCustomTime = (
+    event: DateTimePickerEvent,
+    time?: Date
+  ) => {
+    if (Platform.OS === 'android') {
+      setShowTimePicker(false);
+    }
+
+    if (event.type === 'set' && time) {
+      setDueTime(time);
+    }
+  };
+
   const formatDate = (date: Date) => {
     return date.toLocaleDateString('en-US', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
+    });
+  };
+
+  const formatTime = (time: Date) => {
+    return time.toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
     });
   };
 
@@ -140,12 +171,24 @@ export default function AddScreen() {
       return;
     }
 
+    const finalDueDate = dueDate
+      ? new Date(
+          dueDate.getFullYear(),
+          dueDate.getMonth(),
+          dueDate.getDate(),
+          dueTime.getHours(),
+          dueTime.getMinutes(),
+          0,
+          0
+        )
+      : null;
+
     const taskData: TaskInput = {
       title: title.trim(),
       description: description.trim(),
       category,
       priority,
-      dueDate,
+      dueDate: finalDueDate,
     };
 
     try {
@@ -278,7 +321,7 @@ export default function AddScreen() {
             ]}
           >
             <Ionicons
-              name={isEditing ? 'create-outline' : 'create-outline'}
+              name="create-outline"
               size={27}
               color={colors.primary}
             />
@@ -435,7 +478,7 @@ export default function AddScreen() {
         <View style={[styles.formCard, cardStyle]}>
           {renderSectionHeading(
             'calendar-outline',
-            'Due Date',
+            'Due Date & Time',
             'When should this task be completed?'
           )}
 
@@ -511,10 +554,76 @@ export default function AddScreen() {
             />
           </Pressable>
 
+          {dueDate && (
+            <>
+              <Pressable
+                onPress={() => setShowTimePicker(true)}
+                style={[
+                  styles.customDateButton,
+                  {
+                    backgroundColor: colors.background,
+                    borderColor: border,
+                  },
+                ]}
+              >
+                <Ionicons
+                  name="time-outline"
+                  size={20}
+                  color={colors.primary}
+                />
+
+                <View style={styles.customDateText}>
+                  <Text
+                    style={[styles.customDateTitle, { color: colors.text }]}
+                  >
+                    Due Time
+                  </Text>
+                  <Text
+                    style={[
+                      styles.customDateSubtitle,
+                      { color: colors.textSecondary },
+                    ]}
+                  >
+                    {formatTime(dueTime)}
+                  </Text>
+                </View>
+
+                <Ionicons
+                  name="chevron-forward"
+                  size={18}
+                  color={colors.textSecondary}
+                />
+              </Pressable>
+
+              {showTimePicker && (
+                <DateTimePicker
+                  value={dueTime}
+                  mode="time"
+                  display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                  onChange={handleCustomTime}
+                />
+              )}
+
+              {Platform.OS === 'ios' && showTimePicker && (
+                <Pressable
+                  onPress={() => setShowTimePicker(false)}
+                  style={[
+                    styles.dateDoneButton,
+                    { backgroundColor: colors.primary },
+                  ]}
+                >
+                  <Text style={styles.dateDoneText}>Done</Text>
+                </Pressable>
+              )}
+            </>
+          )}
+
           <Pressable
             onPress={() => {
               setDueDate(null);
               setSelectedDate('No Date');
+              setShowDatePicker(false);
+              setShowTimePicker(false);
             }}
             style={[
               styles.noDateButton,

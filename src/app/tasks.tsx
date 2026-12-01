@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Skeleton from '@/components/Skeleton';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 import {
+  deleteTask,
   getTasks,
   updateTask,
   type Task,
@@ -66,6 +67,38 @@ export default function TasksScreen() {
         error instanceof Error ? error.message : 'Please try again.'
       );
     }
+  };
+
+  const handleDeleteTask = (task: Task) => {
+    Alert.alert(
+      'Delete Task',
+      `Are you sure you want to delete "${task.title}"? This action cannot be undone.`,
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await deleteTask(task.id);
+              setTasks(previous =>
+                previous.filter(item => item.id !== task.id)
+              );
+            } catch (error) {
+              Alert.alert(
+                'Unable to Delete Task',
+                error instanceof Error
+                  ? error.message
+                  : 'Please try again.'
+              );
+            }
+          },
+        },
+      ]
+    );
   };
 
   useFocusEffect(
@@ -324,7 +357,7 @@ export default function TasksScreen() {
                 color={colors.primary}
               />
               <Text style={[styles.editButtonText, { color: colors.primary }]}>
-                Edit Task
+                Edit
               </Text>
             </Pressable>
 
@@ -356,6 +389,26 @@ export default function TasksScreen() {
                 ]}
               >
                 {item.completed ? 'Mark as Pending' : 'Mark as Completed'}
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => handleDeleteTask(item)}
+              style={[
+                styles.deleteButton,
+                {
+                  backgroundColor: colors.backgroundSelected,
+                  borderColor: colors.glassBorder,
+                },
+              ]}
+            >
+              <Ionicons
+                name="trash-outline"
+                size={17}
+                color={colors.danger}
+              />
+              <Text style={[styles.deleteButtonText, { color: colors.danger }]}>
+                Delete
               </Text>
             </Pressable>
           </View>
@@ -920,7 +973,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   completionButton: {
-    flex: 1,
+    flex: 1.5,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -930,6 +983,20 @@ const styles = StyleSheet.create({
     marginTop: 0,
   },
   completionButtonText: {
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  deleteButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingVertical: 11,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  deleteButtonText: {
     fontSize: 12,
     fontWeight: '800',
   },

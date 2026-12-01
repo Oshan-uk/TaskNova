@@ -10,7 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Skeleton from '@/components/Skeleton';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
@@ -23,6 +23,7 @@ import {
 export default function TasksScreen() {
   const { colors } = useTaskNovaTheme();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
@@ -301,36 +302,63 @@ export default function TasksScreen() {
             </View>
           </View>
 
-          <Pressable
-            onPress={() => toggleTaskCompletion(item)}
-            style={[
-              styles.completionButton,
-              {
-                backgroundColor: item.completed
-                  ? colors.backgroundSelected
-                  : colors.primary,
-              },
-            ]}
-          >
-            <Ionicons
-              name={
-                item.completed
-                  ? 'refresh-outline'
-                  : 'checkmark-circle-outline'
+          <View style={styles.actionButtons}>
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: '/add',
+                  params: { id: item.id },
+                })
               }
-              size={17}
-              color={item.completed ? colors.primary : '#FFFFFF'}
-            />
-
-            <Text
               style={[
-                styles.completionButtonText,
-                { color: item.completed ? colors.primary : '#FFFFFF' },
+                styles.editButton,
+                {
+                  backgroundColor: colors.backgroundSelected,
+                  borderColor: colors.glassBorder,
+                },
               ]}
             >
-              {item.completed ? 'Mark as Pending' : 'Mark as Completed'}
-            </Text>
-          </Pressable>
+              <Ionicons
+                name="create-outline"
+                size={17}
+                color={colors.primary}
+              />
+              <Text style={[styles.editButtonText, { color: colors.primary }]}>
+                Edit Task
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => toggleTaskCompletion(item)}
+              style={[
+                styles.completionButton,
+                {
+                  backgroundColor: item.completed
+                    ? colors.backgroundSelected
+                    : colors.primary,
+                },
+              ]}
+            >
+              <Ionicons
+                name={
+                  item.completed
+                    ? 'refresh-outline'
+                    : 'checkmark-circle-outline'
+                }
+                size={17}
+                color={item.completed ? colors.primary : '#FFFFFF'}
+              />
+
+              <Text
+                style={[
+                  styles.completionButtonText,
+                  { color: item.completed ? colors.primary : '#FFFFFF' },
+                ]}
+              >
+                {item.completed ? 'Mark as Pending' : 'Mark as Completed'}
+              </Text>
+            </Pressable>
+          </View>
         </View>
       </View>
     );
@@ -872,14 +900,34 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
   },
+  actionButtons: {
+    flexDirection: 'row',
+    gap: 9,
+    marginTop: 15,
+  },
+  editButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingVertical: 11,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  editButtonText: {
+    fontSize: 12,
+    fontWeight: '800',
+  },
   completionButton: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 11,
     borderRadius: 12,
-    marginTop: 15,
+    marginTop: 0,
   },
   completionButtonText: {
     fontSize: 12,

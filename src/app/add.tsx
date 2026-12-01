@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, {
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -15,11 +15,13 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
 import {
   createTask,
+  getTasks,
+  updateTask,
   type TaskInput,
 } from '@/services/task.service';
 
@@ -48,8 +50,10 @@ export default function AddScreen() {
   const { colors, theme } = useTaskNovaTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { id } = useLocalSearchParams<{ id?: string }>();
 
   const isDark = theme === 'dark';
+  const isEditing = Boolean(id);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -59,9 +63,44 @@ export default function AddScreen() {
   const [selectedDate, setSelectedDate] = useState('No Date');
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [loadingTask, setLoadingTask] = useState(Boolean(id));
 
   const surface = isDark ? '#25213B' : '#FFFFFF';
   const border = colors.glassBorder;
+
+  useEffect(() => {
+    if (!id) return;
+
+    const loadTask = async () => {
+      try {
+        const tasks = await getTasks();
+        const task = tasks.find((item) => item.id === id);
+
+        if (!task) {
+          Alert.alert('Task Not Found', 'This task could not be found.');
+          router.replace('/tasks');
+          return;
+        }
+
+        setTitle(task.title);
+        setDescription(task.description);
+        setCategory(task.category);
+        setPriority(task.priority);
+
+        const date = task.dueDate?.toDate() ?? null;
+
+        setDueDate(date);
+        setSelectedDate(date ? 'Custom Date' : 'No Date');
+      } catch {
+        Alert.alert('Error', 'Unable to load this task.');
+        router.replace('/tasks');
+      } finally {
+        setLoadingTask(false);
+      }
+    };
+
+    loadTask();
+  }, [id]);
 
   const handleDateSelection = (label: string, days: number) => {
     const date = new Date();
@@ -112,18 +151,33 @@ export default function AddScreen() {
     try {
       setSaving(true);
 
-      await createTask(taskData);
+      if (isEditing && id) {
+        await updateTask(id, taskData);
 
-      Alert.alert(
-        'Task Created',
-        'Your task has been successfully saved.',
-        [
-          {
-            text: 'OK',
-            onPress: () => router.replace('/tasks'),
-          },
-        ]
-      );
+        Alert.alert(
+          'Task Updated',
+          'Your task has been successfully updated.',
+          [
+            {
+              text: 'OK',
+              onPress: () => router.replace('/tasks'),
+            },
+          ]
+        );
+      } else {
+        await createTask(taskData);
+
+        Alert.alert(
+          'Task Created',
+          'Your task has been successfully saved.',
+          [
+            {
+              text: 'OK',
+              onPress: () => router.replace('/tasks'),
+            },
+          ]
+        );
+      }
     } catch (error) {
       Alert.alert(
         'Unable to Save',
@@ -167,6 +221,23 @@ export default function AddScreen() {
     </View>
   );
 
+  if (loadingTask) {
+    return (
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: colors.background,
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+        ]}
+      >
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background }]}
@@ -190,11 +261,13 @@ export default function AddScreen() {
             </Text>
 
             <Text style={[styles.headingTitle, { color: colors.text }]}>
-              Create New Task
+              {isEditing ? 'Edit Task' : 'Create New Task'}
             </Text>
 
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-              Plan it. Organize it. Get it done.
+              {isEditing
+                ? 'Update your task details and stay organized.'
+                : 'Plan it. Organize it. Get it done.'}
             </Text>
           </View>
 
@@ -204,7 +277,11 @@ export default function AddScreen() {
               { backgroundColor: colors.backgroundSelected },
             ]}
           >
-            <Ionicons name="create-outline" size={27} color={colors.primary} />
+            <Ionicons
+              name={isEditing ? 'create-outline' : 'create-outline'}
+              size={27}
+              color={colors.primary}
+            />
           </View>
         </View>
 
@@ -415,7 +492,12 @@ export default function AddScreen() {
               <Text style={[styles.customDateTitle, { color: colors.text }]}>
                 Custom Date
               </Text>
-              <Text style={[styles.customDateSubtitle, { color: colors.textSecondary }]}>
+              <Text
+                style={[
+                  styles.customDateSubtitle,
+                  { color: colors.textSecondary },
+                ]}
+              >
                 {selectedDate === 'Custom Date' && dueDate
                   ? formatDate(dueDate)
                   : 'Choose a specific date'}
@@ -441,7 +523,8 @@ export default function AddScreen() {
                   selectedDate === 'No Date'
                     ? colors.backgroundSelected
                     : colors.background,
-                borderColor: selectedDate === 'No Date' ? colors.primary : border,
+                borderColor:
+                  selectedDate === 'No Date' ? colors.primary : border,
               },
             ]}
           >
@@ -514,7 +597,9 @@ export default function AddScreen() {
                 size={21}
                 color="#FFFFFF"
               />
-              <Text style={styles.saveButtonText}>Create Task</Text>
+              <Text style={styles.saveButtonText}>
+                {isEditing ? 'Save Changes' : 'Create Task'}
+              </Text>
             </>
           )}
         </Pressable>

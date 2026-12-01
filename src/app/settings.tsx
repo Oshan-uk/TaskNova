@@ -24,14 +24,11 @@ import { getTasks } from '@/services/task.service';
 type ThemeMode = 'light' | 'dark' | 'system';
 
 export default function SettingsScreen() {
-  const { mode, theme, colors, setThemeMode } = useTaskNovaTheme();
+  const { mode, colors, setThemeMode } = useTaskNovaTheme();
   const { user } = useAuth();
 
   const [taskReminders, setTaskReminders] = useState(true);
-  const [dailySummary, setDailySummary] = useState(false);
   const [loadingPreference, setLoadingPreference] = useState(true);
-
-  const isDark = theme === 'dark';
 
   useEffect(() => {
     const loadPreferences = async () => {
@@ -266,42 +263,8 @@ export default function SettingsScreen() {
             />
           </View>
 
-          <View style={[styles.divider, { backgroundColor: colors.glassBorder }]} />
-
-          <View style={styles.settingRow}>
-            <View style={styles.settingInfo}>
-              <View
-                style={[
-                  styles.settingIcon,
-                  { backgroundColor: colors.backgroundSelected },
-                ]}
-              >
-                <Ionicons name="calendar-outline" size={20} color={colors.primary} />
-              </View>
-
-              <View style={styles.settingText}>
-                <Text style={[styles.settingTitle, { color: colors.text }]}>
-                  Daily summary
-                </Text>
-                <Text style={[styles.settingDescription, { color: colors.textSecondary }]}>
-                  A summary of your daily tasks
-                </Text>
-              </View>
-            </View>
-
-            <Switch
-              value={dailySummary}
-              onValueChange={setDailySummary}
-              trackColor={{
-                false: colors.backgroundSelected,
-                true: colors.primary,
-              }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-
           <Text style={[styles.infoText, { color: colors.textSecondary }]}>
-            Task reminders are connected to your device notifications. Daily summary is not available yet.
+            Task reminders are connected to your device notifications.
           </Text>
         </View>
       </View>

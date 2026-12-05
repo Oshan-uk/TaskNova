@@ -1,148 +1,155 @@
-import { Image } from 'expo-image';
-import * as SplashScreen from 'expo-splash-screen';
-import { useState } from 'react';
-import { Dimensions, StyleSheet, View } from 'react-native';
-import Animated, { Easing, Keyframe } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-
-const INITIAL_SCALE_FACTOR = Dimensions.get('screen').height / 90;
-const DURATION = 600;
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect, useState } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import Animated, {
+  FadeIn,
+  FadeInDown,
+  FadeOut,
+  ZoomIn,
+} from "react-native-reanimated";
 
 export function AnimatedSplashOverlay() {
-  const [animate, setAnimate] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [started, setStarted] = useState(false);
+  const { width } = useWindowDimensions();
+
+  useEffect(() => {
+    if (!started) return;
+
+    const timer = setTimeout(() => {
+      setVisible(false);
+    }, 2400);
+
+    return () => clearTimeout(timer);
+  }, [started]);
 
   if (!visible) return null;
 
-  const splashKeyframe = new Keyframe({
-    0: {
-      transform: [{ scale: 1 }],
-      opacity: 1,
-    },
-    20: {
-      opacity: 1,
-    },
-    70: {
-      opacity: 0,
-      easing: Easing.elastic(0.7),
-    },
-    100: {
-      opacity: 0,
-      transform: [{ scale: 1 }],
-      easing: Easing.elastic(0.7),
-    },
-  });
-
-  const image = <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />;
-
-  return animate ? (
+  return (
     <Animated.View
-      entering={splashKeyframe.duration(DURATION).withCallback((finished) => {
-        'worklet';
-        if (finished) {
-          scheduleOnRN(setVisible, false);
-        }
-      })}
-      style={styles.splashOverlay}>
-      {image}
-    </Animated.View>
-  ) : (
-    <View
+      entering={FadeIn.duration(400)}
+      exiting={FadeOut.duration(500)}
       onLayout={() => {
-        SplashScreen.hideAsync().finally(() => {
-          setAnimate(true);
-        });
+        if (!started) {
+          setStarted(true);
+          SplashScreen.hideAsync();
+        }
       }}
-      style={styles.splashOverlay}>
-      {image}
-    </View>
+      style={styles.splashOverlay}
+    >
+      <LinearGradient
+        colors={["#F8F3FF", "#EDE1FF", "#DDC8FF", "#CDB0FF"]}
+        locations={[0, 0.35, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={styles.glowTop} />
+      <View style={styles.glowBottom} />
+
+      <Animated.View
+        entering={ZoomIn.duration(1800).springify().damping(18)}
+        style={[styles.logoContainer, { width: width * 0.88 }]}
+      >
+        <Image
+          source={require("@/assets/images/tasknova-splash.png")}
+          style={styles.logo}
+          contentFit="contain"
+        />
+      </Animated.View>
+
+      <Animated.Text
+        entering={FadeInDown.delay(1400).duration(1200)}
+        style={styles.tagline}
+      >
+        ORGANIZE. FOCUS. ACHIEVE.
+      </Animated.Text>
+
+      <Animated.View
+        entering={FadeIn.delay(1800).duration(1200)}
+        style={styles.loadingIndicator}
+      >
+        <View style={styles.loadingDot} />
+        <View style={styles.loadingDot} />
+        <View style={styles.loadingDot} />
+      </Animated.View>
+    </Animated.View>
   );
 }
-
-const keyframe = new Keyframe({
-  0: {
-    transform: [{ scale: INITIAL_SCALE_FACTOR }],
-  },
-  100: {
-    transform: [{ scale: 1 }],
-    easing: Easing.elastic(0.7),
-  },
-});
-
-const logoKeyframe = new Keyframe({
-  0: {
-    transform: [{ scale: 1.3 }],
-    opacity: 0,
-  },
-  40: {
-    transform: [{ scale: 1.3 }],
-    opacity: 0,
-    easing: Easing.elastic(0.7),
-  },
-  100: {
-    opacity: 1,
-    transform: [{ scale: 1 }],
-    easing: Easing.elastic(0.7),
-  },
-});
-
-const glowKeyframe = new Keyframe({
-  0: {
-    transform: [{ rotateZ: '0deg' }],
-  },
-  100: {
-    transform: [{ rotateZ: '7200deg' }],
-  },
-});
 
 export function AnimatedIcon() {
   return (
     <View style={styles.iconContainer}>
-      <Animated.View entering={glowKeyframe.duration(60 * 1000 * 4)} style={styles.glow}>
-        <Image style={styles.glow} source={require('@/assets/images/logo-glow.png')} />
-      </Animated.View>
-
-      <Animated.View entering={keyframe.duration(DURATION)} style={styles.background} />
-      <Animated.View style={styles.imageContainer} entering={logoKeyframe.duration(DURATION)}>
-        <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />
-      </Animated.View>
+      <Image
+        source={require("@/assets/images/icon.png")}
+        style={styles.appIcon}
+        contentFit="contain"
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  imageContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  glow: {
-    width: 201,
-    height: 201,
-    position: 'absolute',
-  },
-  iconContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 128,
-    height: 128,
-    zIndex: 100,
-  },
-  image: {
-    width: 76,
-    height: 71,
-  },
-  background: {
-    borderRadius: 40,
-    experimental_backgroundImage: `linear-gradient(180deg, #3C9FFE, #0274DF)`,
-    width: 128,
-    height: 128,
-    position: 'absolute',
-  },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     zIndex: 1000,
+    overflow: "hidden",
+  },
+  logoContainer: {
+    maxWidth: 440,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logo: {
+    width: "100%",
+    aspectRatio: 1376 / 768,
+  },
+  tagline: {
+    color: "#321064",
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 3,
+    marginTop: 24,
+    textAlign: "center",
+  },
+  glowTop: {
+    position: "absolute",
+    width: 280,
+    height: 280,
+    borderRadius: 140,
+    backgroundColor: "rgba(180, 130, 255, 0.13)",
+    top: -100,
+    right: -100,
+  },
+  glowBottom: {
+    position: "absolute",
+    width: 320,
+    height: 320,
+    borderRadius: 160,
+    backgroundColor: "rgba(100, 60, 255, 0.16)",
+    bottom: -130,
+    left: -120,
+  },
+  loadingIndicator: {
+    flexDirection: "row",
+    gap: 7,
+    marginTop: 42,
+  },
+  loadingDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: "#4C16B5",
+  },
+  iconContainer: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  appIcon: {
+    width: 128,
+    height: 128,
   },
 });

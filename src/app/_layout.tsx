@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { ActivityIndicator, View } from 'react-native';
@@ -18,16 +17,8 @@ function RootNavigator() {
   const { theme, colors } = useTaskNovaTheme();
   const { user, loading } = useAuth();
 
-  useEffect(() => {
-    if (!loading) {
-      SplashScreen.hideAsync();
-    }
-  }, [loading]);
-
   return (
     <ThemeProvider value={theme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-
       {loading ? (
         <View
           style={{
@@ -37,13 +28,15 @@ function RootNavigator() {
             alignItems: 'center',
           }}
         >
-            <ActivityIndicator size="large" color={colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : user ? (
         <AppTabs />
       ) : (
         <AuthScreen />
       )}
+
+      <AnimatedSplashOverlay />
     </ThemeProvider>
   );
 }

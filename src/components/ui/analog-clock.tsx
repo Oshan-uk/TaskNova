@@ -153,10 +153,9 @@ export default function AnalogClock({ size = 220 }: AnalogClockProps) {
           styles.digital,
           {
             backgroundColor: colors.background,
-            boxShadow:
-              theme === 'dark'
-                ? '-5px -5px 12px rgba(255,255,255,0.07), 6px 6px 14px rgba(0,0,0,0.6)'
-                : '-6px -6px 12px rgba(255,255,255,0.95), 6px 6px 14px rgba(120,135,160,0.35)',
+            boxShadow: theme === 'dark'
+              ? '1px 1px 14px rgba(1,1,1,0.55)'
+              : '1px 1px 14px rgba(120,135,160,0.40)',
           },
         ]}
       >
@@ -178,12 +177,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     borderRadius: 22,
     alignItems: 'center',
+    shadowColor: '#321064',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.28,
+    shadowRadius: 10,
+    elevation: 6,
   },
   time: {
     fontSize: 26,
     fontWeight: '700',
     letterSpacing: 1.5,
     fontVariant: ['tabular-nums'],
+    textShadowColor: 'rgba(50, 16, 100, 0.45)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 5,
   },
   date: {
     fontSize: 13,

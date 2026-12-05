@@ -174,6 +174,22 @@ export default function HomeScreen() {
     );
   }, [searchQuery, tasks]);
 
+  const todayTasks = useMemo(() => {
+    const today = new Date();
+
+    return filteredTasks.filter(task => {
+      if (!task.dueDate || task.completed) return false;
+
+      const dueDate = task.dueDate.toDate();
+
+      return (
+        dueDate.getDate() === today.getDate() &&
+        dueDate.getMonth() === today.getMonth() &&
+        dueDate.getFullYear() === today.getFullYear()
+      );
+    });
+  }, [filteredTasks]);
+
   const completedCount = tasks.filter(task => task.completed).length;
 
   const stats = [
@@ -197,29 +213,25 @@ export default function HomeScreen() {
     },
   ];
 
-  const previewTask = filteredTasks[0];
-
   const glassBorder = isDark
     ? 'rgba(220, 205, 255, 0.36)'
     : 'rgba(255, 255, 255, 0.9)';
 
   const shineColors: [string, string, ...string[]] = isDark
-  ? [
-      'rgba(220, 205, 255, 0.22)',
-      'rgba(220, 205, 255, 0.07)',
-      'rgba(220, 205, 255, 0)',
-    ]
-  : [
-      'rgba(255, 255, 255, 0.88)',
-      'rgba(255, 255, 255, 0.3)',
-      'rgba(255, 255, 255, 0)',
-    ];
+    ? [
+        'rgba(220, 205, 255, 0.22)',
+        'rgba(220, 205, 255, 0.07)',
+        'rgba(220, 205, 255, 0)',
+      ]
+    : [
+        'rgba(255, 255, 255, 0.88)',
+        'rgba(255, 255, 255, 0.3)',
+        'rgba(255, 255, 255, 0)',
+      ];
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-      />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
       <BlurTargetView ref={blurTarget} style={StyleSheet.absoluteFill}>
         <LinearGradient
@@ -271,20 +283,22 @@ export default function HomeScreen() {
             onPress={() => router.push('/profile')}
           >
             <View style={[styles.shadow, styles.profileShadow, glassShadow]}>
-              <BlurView
-                {...glassProps}
-                style={[styles.profileButton, glassFill]}
+              <LinearGradient
+                colors={['#A985F5', '#8055DC', '#653BC0']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.profileButton}
               >
                 <LinearGradient
                   pointerEvents="none"
-                  colors={shineColors}
+                  colors={['rgba(255,255,255,0.35)', 'rgba(255,255,255,0)']}
                   style={styles.smallShine}
                 />
 
                 <Ionicons
                   name="person-outline"
                   size={21}
-                  color={colors.primary}
+                  color="#FFFFFF"
                 />
 
                 <View
@@ -293,23 +307,47 @@ export default function HomeScreen() {
                     { backgroundColor: colors.success },
                   ]}
                 />
-              </BlurView>
+              </LinearGradient>
             </View>
           </TouchableOpacity>
         </View>
 
-        <View style={[styles.shadow, styles.clockShadow, glassShadow]}>
-          <BlurView
-            {...glassProps}
+        <View style={[styles.shadow, styles.clockShadow]}>
+          <LinearGradient
+            colors={
+              isDark
+                ? ['#56368F', '#40266F', '#2D1B50']
+                : ['#A985F5', '#8055DC', '#653BC0']
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={[
               styles.clockCard,
-              glassFill,
-              { borderColor: glassBorder },
+              {
+                borderColor: isDark
+                  ? 'rgba(220, 195, 255, 0.25)'
+                  : 'rgba(255, 255, 255, 0.45)',
+                borderTopColor: isDark
+                  ? 'rgba(235, 220, 255, 0.55)'
+                  : 'rgba(255, 255, 255, 0.95)',
+              },
             ]}
           >
             <LinearGradient
               pointerEvents="none"
-              colors={shineColors}
+              colors={
+                isDark
+                  ? [
+                      'rgba(255,255,255,0.13)',
+                      'rgba(255,255,255,0.03)',
+                      'rgba(255,255,255,0)',
+                    ]
+                  : [
+                      'rgba(255,255,255,0.38)',
+                      'rgba(255,255,255,0.08)',
+                      'rgba(255,255,255,0)',
+                    ]
+              }
               style={styles.clockShine}
             />
 
@@ -318,12 +356,10 @@ export default function HomeScreen() {
                 <Ionicons
                   name="time-outline"
                   size={14}
-                  color={colors.primary}
+                  color="#FFFFFF"
                 />
 
-                <Text
-                  style={[styles.labelText, { color: colors.textSecondary }]}
-                >
+                <Text style={styles.labelText}>
                   YOUR LOCAL TIME
                 </Text>
               </View>
@@ -332,25 +368,26 @@ export default function HomeScreen() {
                 style={[
                   styles.liveBadge,
                   {
-                    backgroundColor: isDark
-                      ? 'rgba(101, 201, 154, 0.16)'
-                      : 'rgba(85, 185, 138, 0.14)',
-                    borderColor: 'rgba(101, 201, 154, 0.25)',
+                    backgroundColor: 'rgba(255,255,255,0.15)',
+                    borderColor: 'rgba(255,255,255,0.25)',
                   },
                 ]}
               >
                 <View
-                  style={[styles.liveDot, { backgroundColor: colors.success }]}
+                  style={[
+                    styles.liveDot,
+                    { backgroundColor: '#7CFFB2' },
+                  ]}
                 />
 
-                <Text style={[styles.liveText, { color: colors.success }]}>
+                <Text style={[styles.liveText, { color: '#7CFFB2' }]}>
                   LIVE
                 </Text>
               </View>
             </View>
 
             <AnalogClock size={clockSize} />
-          </BlurView>
+          </LinearGradient>
         </View>
 
         <View style={[styles.shadow, styles.searchShadow, glassShadow]}>
@@ -466,7 +503,10 @@ export default function HomeScreen() {
                     </View>
 
                     <Text
-                      style={[styles.statLabel, { color: colors.textSecondary }]}
+                      style={[
+                        styles.statLabel,
+                        { color: colors.textSecondary },
+                      ]}
                     >
                       {item.label}
                     </Text>
@@ -507,65 +547,85 @@ export default function HomeScreen() {
                 <Skeleton width={18} height={18} borderRadius={6} />
               </BlurView>
             </View>
-          ) : previewTask ? (
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => router.push('/tasks')}
-            >
-              <View style={[styles.shadow, styles.taskShadow, glassShadow]}>
-                <BlurView {...glassProps} style={[styles.taskCard, glassFill]}>
-                  <LinearGradient
-                    pointerEvents="none"
-                    colors={shineColors}
-                    style={styles.cardShine}
-                  />
-
+          ) : todayTasks.length > 0 ? (
+            <View style={styles.todayTaskList}>
+              {todayTasks.map(task => (
+                <TouchableOpacity
+                  key={task.id}
+                  activeOpacity={0.8}
+                  onPress={() => router.push('/tasks')}
+                >
                   <View
                     style={[
-                      styles.taskIcon,
-                      {
-                        backgroundColor: isDark
-                          ? 'rgba(170, 145, 255, 0.2)'
-                          : 'rgba(121, 82, 214, 0.12)',
-                        borderColor: glassBorder,
-                      },
+                      styles.shadow,
+                      styles.taskShadow,
+                      glassShadow,
                     ]}
                   >
-                    <Ionicons
-                      name={getCategoryIcon(previewTask.category)}
-                      size={22}
-                      color={colors.primary}
-                    />
-                  </View>
-
-                  <View style={styles.taskDetails}>
-                    <Text
-                      numberOfLines={1}
-                      style={[styles.taskTitle, { color: colors.text }]}
+                    <BlurView
+                      {...glassProps}
+                      style={[styles.taskCard, glassFill]}
                     >
-                      {previewTask.title}
-                    </Text>
+                      <LinearGradient
+                        pointerEvents="none"
+                        colors={shineColors}
+                        style={styles.cardShine}
+                      />
 
-                    <Text
-                      style={[styles.taskTime, { color: colors.textSecondary }]}
-                    >
-                      {getTaskTime(previewTask)} · {previewTask.category}
-                    </Text>
+                      <View
+                        style={[
+                          styles.taskIcon,
+                          {
+                            backgroundColor: isDark
+                              ? 'rgba(170, 145, 255, 0.2)'
+                              : 'rgba(121, 82, 214, 0.12)',
+                            borderColor: glassBorder,
+                          },
+                        ]}
+                      >
+                        <Ionicons
+                          name={getCategoryIcon(task.category)}
+                          size={22}
+                          color={colors.primary}
+                        />
+                      </View>
+
+                      <View style={styles.taskDetails}>
+                        <Text
+                          numberOfLines={1}
+                          style={[
+                            styles.taskTitle,
+                            { color: colors.text },
+                          ]}
+                        >
+                          {task.title}
+                        </Text>
+
+                        <Text
+                          style={[
+                            styles.taskTime,
+                            { color: colors.textSecondary },
+                          ]}
+                        >
+                          {getTaskTime(task)} · {task.category}
+                        </Text>
+                      </View>
+
+                      <Ionicons
+                        name="ellipse-outline"
+                        size={22}
+                        color={colors.primary}
+                      />
+                    </BlurView>
                   </View>
-
-                  <Ionicons
-                    name="chevron-forward"
-                    size={22}
-                    color={colors.textSecondary}
-                  />
-                </BlurView>
-              </View>
-            </TouchableOpacity>
+                </TouchableOpacity>
+              ))}
+            </View>
           ) : (
             <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
               {searchQuery.trim()
-                ? 'No matching tasks found.'
-                : 'No tasks yet. Add a task to get started.'}
+                ? 'No matching tasks scheduled for today.'
+                : 'No Tasks Scheduled for Today.'}
             </Text>
           )}
         </View>
@@ -593,8 +653,13 @@ const styles = StyleSheet.create({
     borderRadius: 15,
   },
   clockShadow: {
-    borderRadius: 26,
+    borderRadius: 28,
     marginBottom: 20,
+    shadowColor: '#3B176F',
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.45,
+    shadowRadius: 18,
+    elevation: 16,
   },
   searchShadow: {
     borderRadius: 14,
@@ -667,22 +732,23 @@ const styles = StyleSheet.create({
   clockCard: {
     overflow: 'hidden',
     alignItems: 'center',
-    padding: 16,
-    borderRadius: 26,
+    padding: 18,
+    borderRadius: 28,
+    borderWidth: 1,
   },
   clockShine: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
-    height: 100,
+    height: 120,
   },
   clockHeader: {
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 10,
+    marginBottom: 12,
   },
   clockLabel: {
     flexDirection: 'row',
@@ -693,6 +759,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1.1,
+    color: '#FFFFFF',
   },
   liveBadge: {
     flexDirection: 'row',
@@ -799,6 +866,9 @@ const styles = StyleSheet.create({
   },
   taskPreview: {
     marginBottom: 12,
+  },
+  todayTaskList: {
+    gap: 10,
   },
   taskCard: {
     overflow: 'hidden',

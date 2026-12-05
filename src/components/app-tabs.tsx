@@ -8,7 +8,7 @@ import { useTaskNovaTheme } from '@/contexts/theme-context';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-const createTabIcon = (name: IconName) =>
+const createTabIcon = (name: IconName, isDark: boolean) =>
   ({ focused }: { focused: boolean }) => (
     <View
       style={{
@@ -17,18 +17,36 @@ const createTabIcon = (name: IconName) =>
         borderRadius: 18,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: focused ? '#8B5CF6' : '#EDE5F9',
+        backgroundColor: focused
+          ? '#8B5CF6'
+          : isDark
+            ? '#614291'
+            : '#EDE5F9',
         borderWidth: 1,
         borderBottomWidth: 3,
-        borderColor: focused ? '#5B21B6' : '#CDBBEA',
-        borderTopColor: focused ? '#C4B5FD' : '#FFFFFF',
+        borderColor: focused
+          ? '#5B21B6'
+          : isDark
+            ? '#594078'
+            : '#CDBBEA',
+        borderTopColor: focused
+          ? '#C4B5FD'
+          : isDark
+            ? '#725A91'
+            : '#FFFFFF',
         elevation: focused ? 6 : 2,
       }}
     >
       <Ionicons
         name={name}
         size={20}
-        color={focused ? '#FFFFFF' : '#74619A'}
+        color={
+          focused
+            ? '#FFFFFF'
+            : isDark
+              ? '#D8C5FF'
+              : '#74619A'
+        }
       />
     </View>
   );
@@ -38,13 +56,14 @@ export default function AppTabs() {
   const { colors, theme } = useTaskNovaTheme();
   const router = useRouter();
 
+  const isDark = theme === 'dark';
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme === 'dark' ? '#000000' : colors.primary,
-        tabBarInactiveTintColor:
-          theme === 'dark' ? '#000000' : colors.textSecondary,
+        tabBarActiveTintColor: '#FFFFFF',
+        tabBarInactiveTintColor: isDark ? '#D8C5FF' : '#74619A',
         tabBarStyle: {
           position: 'absolute',
           bottom: insets.bottom + 16,
@@ -53,15 +72,15 @@ export default function AppTabs() {
           paddingTop: 7,
           paddingBottom: 7,
           borderRadius: 24,
-          backgroundColor: '#c8b0f1',
+          backgroundColor: isDark ? '#251638' : '#c8b0f1',
           borderWidth: 1,
           borderBottomWidth: 5,
-          borderColor: colors.glassBorder,
+          borderColor: isDark ? '#594078' : colors.glassBorder,
           overflow: 'visible',
           elevation: 12,
-          shadowColor: '#3B1D6E',
+          shadowColor: isDark ? '#000000' : '#3B1D6E',
           shadowOffset: { width: 0, height: 8 },
-          shadowOpacity: 0.2,
+          shadowOpacity: isDark ? 0.45 : 0.2,
           shadowRadius: 10,
         },
         tabBarIconStyle: {
@@ -78,7 +97,7 @@ export default function AppTabs() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: createTabIcon('home'),
+          tabBarIcon: createTabIcon('home', isDark),
         }}
       />
 
@@ -86,7 +105,7 @@ export default function AppTabs() {
         name="tasks"
         options={{
           title: 'Tasks',
-          tabBarIcon: createTabIcon('list'),
+          tabBarIcon: createTabIcon('list', isDark),
         }}
       />
 
@@ -111,7 +130,7 @@ export default function AppTabs() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: createTabIcon('person'),
+          tabBarIcon: createTabIcon('person', isDark),
         }}
       />
 
@@ -119,7 +138,7 @@ export default function AppTabs() {
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: createTabIcon('settings'),
+          tabBarIcon: createTabIcon('settings', isDark),
         }}
       />
     </Tabs>

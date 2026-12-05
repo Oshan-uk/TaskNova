@@ -11,7 +11,6 @@ Notifications.setNotificationHandler({
     shouldSetBadge: false,
   }),
 });
-
 export const getTaskRemindersEnabled = async () => {
   const preference = await AsyncStorage.getItem(
     NOTIFICATION_PREFERENCE_KEY

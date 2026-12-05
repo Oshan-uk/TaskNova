@@ -10,6 +10,8 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '@/contexts/auth-context';
 import { useTaskNovaTheme } from '@/contexts/theme-context';
@@ -121,58 +123,45 @@ export default function AuthScreen() {
       paddingBottom: 28,
     },
     header: {
-      height: 310,
-      backgroundColor: 'rgba(114, 82, 214, 0.88)',
+      height: 370,
       borderBottomLeftRadius: 40,
       borderBottomRightRadius: 40,
+      overflow: 'hidden',
       borderBottomWidth: 1,
       borderLeftWidth: 1,
       borderRightWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.35)',
+      borderColor: 'rgba(255,255,255,0.35)',
+    },
+    headerGradient: {
+      flex: 1,
+      width: '100%',
       alignItems: 'center',
       justifyContent: 'center',
       paddingTop: 20,
-      shadowColor: '#7252D6',
-      shadowOffset: { width: 0, height: 12 },
-      shadowOpacity: 0.25,
-      shadowRadius: 20,
-      elevation: 10,
     },
-    logoFrame: {
-      width: 110,
-      height: 110,
-      borderRadius: 30,
-      backgroundColor: '#FFFFFF',
-      justifyContent: 'center',
+    logoContainer: {
+      width: 300,
+      height: 250,
       alignItems: 'center',
-      marginBottom: 15,
-      shadowColor: '#30205F',
-      shadowOffset: { width: 9, height: 9 },
-      shadowOpacity: 0.3,
-      shadowRadius: 16,
-      elevation: 10,
+      justifyContent: 'center',
+      marginBottom: 10,
+    },
+    logoShadow: {
+      position: 'absolute',
+      width: '100%',
+      height: '100%',
+      opacity: 0.45,
     },
     logo: {
-      width: 96,
-      height: 96,
-      borderRadius: 27,
-      backgroundColor: 'rgba(114, 82, 214, 0.12)',
-      borderWidth: 1,
-      borderColor: 'rgba(114, 82, 214, 0.15)',
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    brandName: {
-      color: '#FFFFFF',
-      fontSize: 27,
-      fontWeight: '900',
-      letterSpacing: 1,
+      width: '100%',
+      height: '100%',
     },
     tagline: {
-      color: '#E9E2FF',
+      color: '#FFFFFF',
       fontSize: 12,
+      fontWeight: '600',
       marginTop: 5,
-      letterSpacing: 0.4,
+      letterSpacing: 0.8,
     },
     form: {
       paddingHorizontal: 25,
@@ -296,21 +285,33 @@ export default function AuthScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <View style={styles.logoFrame}>
-            <View style={styles.logo}>
-              <Ionicons
-                name="checkmark-done"
-                size={43}
-                color="#7252D6"
+          <LinearGradient
+            colors={['#CDB0FF', '#9871EF', '#7252D6']}
+            locations={[0, 0.55, 1]}
+            style={styles.headerGradient}
+          >
+            <View style={styles.logoContainer}>
+              {/* Blurred, tinted copy of the logo used as its shadow */}
+              <Image
+                source={require('@/assets/images/tasknova-splash.png')}
+                style={styles.logoShadow}
+                contentFit="contain"
+                contentPosition="center"
+                tintColor="#321064"
+                blurRadius={12}
+              />
+              <Image
+                source={require('@/assets/images/tasknova-splash.png')}
+                style={styles.logo}
+                contentFit="contain"
+                contentPosition="center"
               />
             </View>
-          </View>
 
-          <Text style={styles.brandName}>TaskNova</Text>
-
-          <Text style={styles.tagline}>
-            Organize your day. Achieve more.
-          </Text>
+            <Text style={styles.tagline}>
+              Organize your day. Achieve more.
+            </Text>
+          </LinearGradient>
         </View>
 
         <View style={styles.form}>
@@ -408,20 +409,13 @@ export default function AuthScreen() {
 
           {error !== '' && (
             <View style={styles.errorContainer}>
-              <Ionicons
-                name="alert-circle"
-                size={17}
-                color="#E74C3C"
-              />
+              <Ionicons name="alert-circle" size={17} color="#E74C3C" />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
 
           <Pressable
-            style={[
-              styles.submitButton,
-              loading && { opacity: 0.7 },
-            ]}
+            style={[styles.submitButton, loading && { opacity: 0.7 }]}
             onPress={handleAuth}
             disabled={loading}
           >

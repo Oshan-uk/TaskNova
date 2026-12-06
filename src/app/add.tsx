@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, {
-  DateTimePickerEvent,
+  DateTimePickerChangeEvent,
 } from '@react-native-community/datetimepicker';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -170,33 +170,31 @@ export default function AddScreen() {
   };
 
   const handleCustomDate = (
-    event: DateTimePickerEvent,
-    date?: Date
+    _event: DateTimePickerChangeEvent,
+    date: Date
   ) => {
     if (Platform.OS === 'android') {
       setShowDatePicker(false);
     }
 
-    if (event.type === 'set' && date) {
-      date.setHours(0, 0, 0, 0);
-      setDueDate(date);
-      setSelectedDate('Custom Date');
-      clearMessage();
-    }
+    const selected = new Date(date);
+    selected.setHours(0, 0, 0, 0);
+
+    setDueDate(selected);
+    setSelectedDate('Custom Date');
+    clearMessage();
   };
 
   const handleCustomTime = (
-    event: DateTimePickerEvent,
-    time?: Date
+    _event: DateTimePickerChangeEvent,
+    time: Date
   ) => {
     if (Platform.OS === 'android') {
       setShowTimePicker(false);
     }
 
-    if (event.type === 'set' && time) {
-      setDueTime(time);
-      clearMessage();
-    }
+    setDueTime(new Date(time));
+    clearMessage();
   };
 
   const formatDate = (date: Date) => {

@@ -29,6 +29,7 @@ export default function AuthScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [errorTitle, setErrorTitle] = useState('');
 
   const isLogin = mode === 'login';
   const isDark = theme === 'dark';
@@ -39,31 +40,70 @@ export default function AuthScreen() {
   const inputBackground = isDark ? colors.glass : '#FFFFFF';
   const inputBorder = isDark ? colors.glassBorder : '#E9E5F2';
 
-  const handleAuth = async () => {
+  const showError = (title: string, message: string) => {
+    setErrorTitle(title);
+    setError(message);
+  };
+
+  const clearError = () => {
     setError('');
+    setErrorTitle('');
+  };
 
-    const cleanEmail = email.trim();
+  const handleAuth = async () => {
+    clearError();
 
-    if (!cleanEmail || !password) {
-      setError('Please fill in all required fields.');
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanEmail) {
+      showError('Email Required', 'Please enter your email address.');
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(cleanEmail)) {
-      setError('Please enter a valid email address.');
+      showError('Invalid Email', 'Please enter a valid email address.');
       return;
     }
 
-    if (password.length < 6) {
-      setError('Password must contain at least 6 characters.');
+    if (!password) {
+      showError('Password Required', 'Please enter your password.');
       return;
     }
 
-    if (!isLogin && password !== confirmPassword) {
-      setError('Passwords do not match.');
-      return;
+    if (!isLogin) {
+      if (password.length < 8) {
+        showError(
+          'Weak Password',
+          'Your password must contain at least 8 characters.',
+        );
+        return;
+      }
+
+      if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+        showError(
+          'Weak Password',
+          'Include at least one letter and one number in your password.',
+        );
+        return;
+      }
+
+      if (!confirmPassword) {
+        showError(
+          'Confirm Password',
+          'Please enter your password again to confirm it.',
+        );
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showError(
+          'Password Mismatch',
+          'Your passwords do not match. Please check both fields.',
+        );
+        return;
+      }
     }
 
     try {
@@ -79,27 +119,68 @@ export default function AuthScreen() {
 
       switch (firebaseError.code) {
         case 'auth/email-already-in-use':
-          setError('This email is already registered.');
+          showError(
+            'Account Already Exists',
+            'This email is already registered. Try signing in instead.',
+          );
           break;
+
         case 'auth/invalid-email':
-          setError('The email address is invalid.');
+          showError(
+            'Invalid Email',
+            'The email address you entered is not valid.',
+          );
           break;
+
         case 'auth/invalid-credential':
         case 'auth/wrong-password':
         case 'auth/user-not-found':
-          setError('Incorrect email or password.');
+          showError(
+            'Login Failed',
+            'Your email or password is incorrect. Please try again.',
+          );
           break;
+
         case 'auth/weak-password':
-          setError('Please choose a stronger password.');
+          showError(
+            'Weak Password',
+            'Please choose a stronger password with at least 8 characters.',
+          );
           break;
+
         case 'auth/network-request-failed':
-          setError('Network error. Please check your connection.');
+          showError(
+            'Connection Problem',
+            'Unable to connect. Please check your internet connection.',
+          );
           break;
+
         case 'auth/too-many-requests':
-          setError('Too many attempts. Please try again later.');
+          showError(
+            'Too Many Attempts',
+            'We temporarily limited sign-in attempts. Please try again later.',
+          );
           break;
+
+        case 'auth/user-disabled':
+          showError(
+            'Account Disabled',
+            'This account is currently disabled. Please contact support.',
+          );
+          break;
+
+        case 'auth/operation-not-allowed':
+          showError(
+            'Service Unavailable',
+            'This authentication method is currently unavailable.',
+          );
+          break;
+
         default:
-          setError('Authentication failed. Please try again.');
+          showError(
+            'Something Went Wrong',
+            'We could not complete your request. Please try again.',
+          );
       }
     } finally {
       setLoading(false);
@@ -108,9 +189,10 @@ export default function AuthScreen() {
 
   const switchMode = () => {
     setMode(isLogin ? 'register' : 'login');
-    setError('');
+    clearError();
     setPassword('');
     setConfirmPassword('');
+    setShowPassword(false);
   };
 
   const styles = StyleSheet.create({
@@ -216,18 +298,39 @@ export default function AuthScreen() {
       padding: 6,
     },
     errorContainer: {
-      backgroundColor: '#E74C3C18',
-      borderRadius: 12,
-      padding: 12,
-      marginTop: 18,
       flexDirection: 'row',
       alignItems: 'center',
+      padding: 14,
+      borderRadius: 16,
+      marginTop: 19,
+      borderWidth: 1,
+      borderColor: isDark
+        ? 'rgba(255,110,110,0.25)'
+        : 'rgba(231,76,60,0.18)',
+      overflow: 'hidden',
+    },
+    errorIconContainer: {
+      width: 36,
+      height: 36,
+      borderRadius: 12,
+      backgroundColor: 'rgba(231,76,60,0.12)',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: 11,
+    },
+    errorContent: {
+      flex: 1,
+    },
+    errorTitle: {
+      color: isDark ? '#FF8E96' : '#C83F48',
+      fontSize: 13,
+      fontWeight: '900',
+      marginBottom: 4,
     },
     errorText: {
-      color: '#E74C3C',
+      color: isDark ? '#F2C6CA' : '#92515A',
       fontSize: 12,
-      flex: 1,
-      marginLeft: 8,
+      lineHeight: 18,
     },
     submitButton: {
       height: 56,
@@ -291,7 +394,6 @@ export default function AuthScreen() {
             style={styles.headerGradient}
           >
             <View style={styles.logoContainer}>
-              {/* Blurred, tinted copy of the logo used as its shadow */}
               <Image
                 source={require('@/assets/images/tasknova-splash.png')}
                 style={styles.logoShadow}
@@ -340,10 +442,16 @@ export default function AuthScreen() {
               placeholder="Enter your email"
               placeholderTextColor={secondaryColor}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={value => {
+                setEmail(value);
+                clearError();
+              }}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
               editable={!loading}
             />
           </View>
@@ -363,10 +471,17 @@ export default function AuthScreen() {
               placeholder="Enter your password"
               placeholderTextColor={secondaryColor}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={value => {
+                setPassword(value);
+                clearError();
+              }}
               secureTextEntry={!showPassword}
               autoCapitalize="none"
+              autoComplete={isLogin ? 'current-password' : 'new-password'}
+              textContentType={isLogin ? 'password' : 'newPassword'}
+              returnKeyType={isLogin ? 'done' : 'next'}
               editable={!loading}
+              onSubmitEditing={isLogin ? handleAuth : undefined}
             />
 
             <Pressable
@@ -398,10 +513,17 @@ export default function AuthScreen() {
                   placeholder="Confirm your password"
                   placeholderTextColor={secondaryColor}
                   value={confirmPassword}
-                  onChangeText={setConfirmPassword}
+                  onChangeText={value => {
+                    setConfirmPassword(value);
+                    clearError();
+                  }}
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
+                  autoComplete="new-password"
+                  textContentType="newPassword"
+                  returnKeyType="done"
                   editable={!loading}
+                  onSubmitEditing={handleAuth}
                 />
               </View>
             </>
@@ -409,8 +531,27 @@ export default function AuthScreen() {
 
           {error !== '' && (
             <View style={styles.errorContainer}>
-              <Ionicons name="alert-circle" size={17} color="#E74C3C" />
-              <Text style={styles.errorText}>{error}</Text>
+              <LinearGradient
+                colors={
+                  isDark
+                    ? ['rgba(130,35,55,0.25)', 'rgba(75,25,45,0.35)']
+                    : ['#FFF1F1', '#FFE8EB']
+                }
+                style={StyleSheet.absoluteFill}
+              />
+
+              <View style={styles.errorIconContainer}>
+                <Ionicons
+                  name="alert-circle"
+                  size={22}
+                  color={isDark ? '#FF8E96' : '#E74C3C'}
+                />
+              </View>
+
+              <View style={styles.errorContent}>
+                <Text style={styles.errorTitle}>{errorTitle}</Text>
+                <Text style={styles.errorText}>{error}</Text>
+              </View>
             </View>
           )}
 

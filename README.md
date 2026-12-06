@@ -1,294 +1,160 @@
-\<div align="center">
+<div align="center">
 
-\<br/>
+<img src="assets/readme/banner.svg" width="100%" alt="TaskNova - Plan Better. Stay Organized. Achieve More."/>
 
-\<img src="assets/images/tasknova-splash.png" width="420" alt="TaskNova Logo"/>
+<br/>
 
-# TASKNOVA
+<a href="https://github.com/Oshan-uk/TaskNova">
+  <img src="https://img.shields.io/badge/GitHub-Repository-7952D6?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+<img src="https://img.shields.io/badge/React_Native-0.88.1-61DAFB?style=for-the-badge&logo=react&logoColor=black"/>
+<img src="https://img.shields.io/badge/Expo-SDK_58-7952D6?style=for-the-badge&logo=expo&logoColor=white"/>
+<img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
 
-### ✦ Plan Better. Stay Organized. Achieve More. ✦
+</div>
 
-A modern task management experience designed to make everyday productivity effortless.
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<br/>
+<div align="center">
 
-\<a href="[https://github.com/Oshan-uk/TaskNova](https://github.com/Oshan-uk/TaskNova)">
-\<img src="[https://img.shields.io/badge/GitHub-Repository-7952D6?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Repository-7952D6?style=for-the-badge&logo=github&logoColor=white)" />
-\</a>
-\<img src="[https://img.shields.io/badge/React_Native-0.88.1-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React_Native-0.88.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)"/>
-\<img src="[https://img.shields.io/badge/Expo-SDK_58-7952D6?style=for-the-badge&logo=expo&logoColor=white](https://img.shields.io/badge/Expo-SDK_58-7952D6?style=for-the-badge&logo=expo&logoColor=white)"/>
-\<img src="[https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)"/>
+<img src="assets/images/icon.png" width="130" alt="TaskNova App Icon" style="border-radius:28px"/>
 
-\<br/>\<br/>
+## ✧ A Smarter Way to Stay Organized ✧
 
-**ANDROID · iOS · WEB**
+TaskNova is a modern, cross-platform task management app that helps you organize daily activities, manage priorities, track progress and stay productive.
 
-\<br/>
+Built with **React Native, Expo, TypeScript and Firebase**, it pairs powerful task management with an elegant **purple glassmorphism** interface.
 
-\</div>
+</div>
 
----
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<div align="center">
+<div align="center">
 
-## ✧ EXPERIENCE TASKNOVA ✧
+## 🎬 Application Demo
 
-**Your daily productivity, beautifully organized.**
+Explore the interface, animations, task workflow and major features.
 
-\</div>
+<a href="YOUR_YOUTUBE_VIDEO_URL">
+  <img src="assets/images/tasknova-splash.png" width="520" alt="Watch TaskNova Demo"/>
+  <br/>
+  <b>▶ Watch the full application demo</b>
+</a>
 
-\<table>
-\<tr>
-\<td align="center">
+</div>
 
-### A Smarter Way to Stay Organized
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-TaskNova is a modern, cross-platform task management application that helps users organize their daily activities, manage priorities, track progress and stay productive.
+<div align="center">
 
-Built with React Native, Expo, TypeScript and Firebase, it combines powerful task management functionality with an elegant purple glassmorphism-inspired interface.
+## ✨ Designed for Productivity
 
-\</td>
-\</tr>
-\</table>
+<img src="assets/readme/features.svg" width="100%" alt="TaskNova features: smart tasks, priorities and categories, due dates, reminders, cloud sync, beautiful UI"/>
 
-\<br/>
+</div>
 
-\<div align="center">
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-## 🎬 APPLICATION DEMO
+<div align="center">
 
-### See TaskNova in Action
+## 📱 Application Showcase
 
-Explore the application interface, animations, task management workflow and major features.
-
-\<br/>
-
-\<a href="YOUR_YOUTUBE_VIDEO_URL"> \<img src="assets/images/tasknova-splash.png" width="600" alt="Watch TaskNova Demo"/> \<br/>
-
-**▶ WATCH THE FULL APPLICATION DEMO**
-
-\</a>
-
-\<br/>
-
-_Replace the image above with your YouTube video thumbnail when the demonstration is published._
-
-\</div>
-
----
-
-\<div align="center">
-
-## ✨ DESIGNED FOR PRODUCTIVITY
-
-A collection of features to simplify your everyday workflow.
-
-\</div>
-
-\<table>
-\<tr>
-\<td width="50%" align="center">
-
-### 📋 Smart Task Management
-
-Create, edit, delete and complete tasks with an organized workflow.
-
-\</td>
-\<td width="50%" align="center">
-
-### 🎯 Priority & Categories
-
-Organize activities using categories and Low, Medium and High priorities.
-
-\</td> \</tr> \<tr> \<td width="50%" align="center">
-
-### 📅 Due Dates & Scheduling
-
-Set custom due dates and times to keep your activities on track.
-
-\</td> \<td width="50%" align="center">
-
-### 🔔 Task Reminders
-
-Schedule notifications and manage reminder preferences.
-
-\</td>
-\</tr>
-\<tr>
-\<td width="50%" align="center">
-
-### ☁️ Cloud Synchronization
-
-Firebase Authentication and Cloud Firestore provide user-specific cloud data storage.
-
-\</td>
-\<td width="50%" align="center">
-
-### 🎨 Beautiful Experience
-
-Purple glassmorphism-inspired UI with light, dark and system themes.
-
-\</td> \</tr> \</table>
-
----
-
-\<div align="center">
-
-## 📱 APPLICATION SHOWCASE
-
-Explore the different screens of TaskNova.
-
-\</div>
+</div>
 
 ### 01 — Welcome & Authentication
 
-\<table> \<tr> \<td align="center" width="50%">
-
-**WELCOME EXPERIENCE**
-
-\<br/>
-
-\<img src="docs/screenshots/01-welcome.png" width="230" alt="Welcome Screen"/>
-
-\</td> \<td align="center" width="50%">
-
-**AUTHENTICATION**
-
-\<br/>
-
-\<img src="docs/screenshots/02-authentication.png" width="230" alt="Authentication Screen"/>
-
-\</td> \</tr> \</table>
+<table>
+<tr>
+<td align="center" width="50%">
+<b>WELCOME EXPERIENCE</b><br/><br/>
+<img src="docs/screenshots/01-welcome.png" width="230" alt="Welcome Screen"/>
+</td>
+<td align="center" width="50%">
+<b>AUTHENTICATION</b><br/><br/>
+<img src="docs/screenshots/02-authentication.png" width="230" alt="Authentication Screen"/>
+</td>
+</tr>
+</table>
 
 ### 02 — Dashboard & Task Management
 
-\<table>
-\<tr>
-\<td align="center" width="50%">
-
-**HOME DASHBOARD**
-
-\<br/>
-
-\<img src="docs/screenshots/03-home.png" width="230" alt="Home Dashboard"/>
-
-\</td> \<td align="center" width="50%">
-
-**TASK MANAGEMENT**
-
-\<br/>
-
-\<img src="docs/screenshots/04-tasks.png" width="230" alt="Tasks Screen"/>
-
-\</td>
-\</tr>
-\<tr>
-\<td align="center" width="50%">
-
-**CREATE & EDIT TASKS**
-
-\<br/>
-
-\<img src="docs/screenshots/05-add-task.png" width="230" alt="Add Task Screen"/>
-
-\</td>
-\<td align="center" width="50%">
-
-**COMPLETED ACTIVITIES**
-
-\<br/>
-
-\<img src="docs/screenshots/06-completed.png" width="230" alt="Completed Tasks"/>
-
-\</td> \</tr> \</table>
+<table>
+<tr>
+<td align="center" width="50%">
+<b>HOME DASHBOARD</b><br/><br/>
+<img src="docs/screenshots/03-home.png" width="230" alt="Home Dashboard"/>
+</td>
+<td align="center" width="50%">
+<b>TASK MANAGEMENT</b><br/><br/>
+<img src="docs/screenshots/04-tasks.png" width="230" alt="Tasks Screen"/>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<b>CREATE & EDIT TASKS</b><br/><br/>
+<img src="docs/screenshots/05-add-task.png" width="230" alt="Add Task Screen"/>
+</td>
+<td align="center" width="50%">
+<b>COMPLETED ACTIVITIES</b><br/><br/>
+<img src="docs/screenshots/06-completed.png" width="230" alt="Completed Tasks"/>
+</td>
+</tr>
+</table>
 
 ### 03 — Personalization & Settings
 
-\<table>
-\<tr>
-\<td align="center" width="50%">
+<table>
+<tr>
+<td align="center" width="50%">
+<b>USER PROFILE</b><br/><br/>
+<img src="docs/screenshots/07-profile.png" width="230" alt="Profile Screen"/>
+</td>
+<td align="center" width="50%">
+<b>APP SETTINGS</b><br/><br/>
+<img src="docs/screenshots/08-settings.png" width="230" alt="Settings Screen"/>
+</td>
+</tr>
+</table>
 
-**USER PROFILE**
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<br/>
+<div align="center">
 
-\<img src="docs/screenshots/07-profile.png" width="230" alt="Profile Screen"/>
+## 🛠️ Built With Modern Technologies
 
-\</td>
-\<td align="center" width="50%">
+</div>
 
-**APP SETTINGS**
-
-\<br/>
-
-\<img src="docs/screenshots/08-settings.png" width="230" alt="Settings Screen"/>
-
-\</td> \</tr> \</table>
-
----
-
-\<div align="center">
-
-## 🛠️ BUILT WITH MODERN TECHNOLOGIES
-
-Technologies and tools powering TaskNova.
-
-\</div>
-
-\<table>
-\<tr>
-\<td align="center" width="33%">
+<table>
+<tr>
+<td align="center" width="33%">
 
 **FRONTEND**
 
-\<br/>\<br/>
+<img src="https://skillicons.dev/icons?i=react,ts&theme=dark" width="120"/>
 
-\<img src="[https://skillicons.dev/icons?i=react,ts](https://skillicons.dev/icons?i=react,ts)" width="120"/>
+React Native · TypeScript · Expo Router
 
-\<br/>
-
-React Native
-
-TypeScript
-
-Expo Router
-
-\</td> \<td align="center" width="33%">
+</td>
+<td align="center" width="33%">
 
 **BACKEND & DATABASE**
 
-\<br/>\<br/>
+<img src="https://skillicons.dev/icons?i=firebase&theme=dark" width="60"/>
 
-\<img src="[https://skillicons.dev/icons?i=firebase](https://skillicons.dev/icons?i=firebase)" width="60"/>
+Firebase Authentication · Cloud Firestore · AsyncStorage
 
-\<br/>
-
-Firebase Authentication
-
-Cloud Firestore
-
-AsyncStorage
-
-\</td>
-\<td align="center" width="33%">
+</td>
+<td align="center" width="33%">
 
 **DEVELOPMENT TOOLS**
 
-\<br/>\<br/>
+<img src="https://skillicons.dev/icons?i=git,github,vscode,androidstudio&theme=dark" width="160"/>
 
-\<img src="[https://skillicons.dev/icons?i=git,github,vscode,androidstudio](https://skillicons.dev/icons?i=git,github,vscode,androidstudio)" width="160"/>
+Git & GitHub · VS Code · Android Studio
 
-\<br/>
-
-Git & GitHub
-
-VS Code
-
-Android Studio
-
-\</td>
-\</tr>
-\</table>
+</td>
+</tr>
+</table>
 
 ### Additional Libraries
 
@@ -302,24 +168,23 @@ Android Studio
 | React Native SVG        | Custom graphics       |
 | AsyncStorage            | Local persistence     |
 
----
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<div align="center">
+<div align="center">
 
-## 🏗️ PROJECT ARCHITECTURE
+## 🏗️ Project Architecture
 
-Organized for maintainability and scalability.
+</div>
 
-\</div>
-
-\<details>
-\<summary>\<b>📂 View Project Structure\</b>\</summary>
+<details>
+<summary><b>📂 View Project Structure</b></summary>
 
 ```text
 TaskNova/
 │
 ├── assets/
 │   ├── images/
+│   ├── readme/
 │   └── expo.icon/
 │
 ├── docs/
@@ -368,17 +233,15 @@ TaskNova/
 └── README.md
 ```
 
-\</details>
+</details>
 
----
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<div align="center">
+<div align="center">
 
-## 🚀 GET STARTED
+## 🚀 Get Started
 
-Run TaskNova locally on your development environment.
-
-\</div>
+</div>
 
 ### Prerequisites
 
@@ -392,33 +255,23 @@ Run TaskNova locally on your development environment.
 
 ```bash
 git clone https://github.com/Oshan-uk/TaskNova.git
-```
-
-### 02 — Navigate to the Project
-
-```bash
 cd TaskNova
 ```
 
-### 03 — Install Dependencies
+### 02 — Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 04 — Configure Firebase
+### 03 — Configure Firebase
 
-Create a Firebase project:
+Create a project at the [Firebase Console](https://console.firebase.google.com/) and enable:
 
-[https://console.firebase.google.com/](https://console.firebase.google.com/)
-
-Enable:
-
-- Firebase Authentication
-- Email/Password authentication
+- Firebase Authentication (Email/Password)
 - Cloud Firestore
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the root directory:
 
 ```env
 EXPO_PUBLIC_FIREBASE_API_KEY=your_api_key
@@ -429,15 +282,11 @@ EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
 EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
 ```
 
-Replace the placeholder values with your Firebase configuration.
-
-### 05 — Run the Application
+### 04 — Run the Application
 
 ```bash
 npx expo start
 ```
-
-### Platform Commands
 
 | Platform | Command                |
 | -------- | ---------------------- |
@@ -445,15 +294,13 @@ npx expo start
 | iOS      | `npx expo run:ios`     |
 | Web      | `npx expo start --web` |
 
----
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<div align="center">
+<div align="center">
 
-## 🔐 SECURITY & DATA
+## 🔐 Security & Data
 
-\</div>
-
-TaskNova uses Firebase services to manage authentication and cloud-based task storage.
+</div>
 
 - Firebase Authentication handles user login and registration.
 - Cloud Firestore stores task information.
@@ -461,29 +308,25 @@ TaskNova uses Firebase services to manage authentication and cloud-based task st
 - Firestore Security Rules should restrict users to their own data.
 - Never commit `.env` files or expose sensitive credentials.
 
----
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
-\<div align="center">
+<div align="center">
 
-## 🔮 FUTURE ENHANCEMENTS
+## 🔮 Future Enhancements
 
-\</div>
+</div>
 
-Potential improvements:
+- Advanced productivity analytics
+- Calendar-based task visualization
+- Recurring tasks
+- Additional task customization
+- Enhanced notification scheduling
 
-- Advanced productivity analytics.
-- Calendar-based task visualization.
-- Recurring tasks.
-- Additional task customization.
-- Enhanced notification scheduling.
+<img src="assets/readme/divider.svg" width="100%" alt=""/>
 
----
+<div align="center">
 
-\<div align="center">
-
-## 👨‍💻 MEET THE DEVELOPER
-
-\<br/>
+## 👨‍💻 Meet the Developer
 
 ### OSHAN UDEESHA KULATHUNGA
 
@@ -491,15 +334,16 @@ Potential improvements:
 
 Passionate about software engineering, mobile application development, full-stack technologies and creating meaningful digital experiences.
 
-\<br/>
+<a href="https://github.com/Oshan-uk">
+  <img src="https://img.shields.io/badge/GitHub-Oshan--uk-7952D6?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+<a href="https://www.youtube.com/@OshanUdeeshaOfficial">
+  <img src="https://img.shields.io/badge/YouTube-Oshan_Udeesha_Official-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
+</a>
 
-\<a href="[https://github.com/Oshan-uk](https://github.com/Oshan-uk)"> \<img src="[https://img.shields.io/badge/GitHub-Oshan--uk-7952D6?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Oshan--uk-7952D6?style=for-the-badge&logo=github&logoColor=white)"/> \</a>
+<br/><br/>
 
-\<a href="[https://www.youtube.com/@OshanUdeeshaOfficial](https://www.youtube.com/@OshanUdeeshaOfficial)"> \<img src="[https://img.shields.io/badge/YouTube-Oshan_Udeesha_Official-FF0000?style=for-the-badge&logo=youtube&logoColor=white](https://img.shields.io/badge/YouTube-Oshan_Udeesha_Official-FF0000?style=for-the-badge&logo=youtube&logoColor=white)"/> \</a>
-
-\<br/>\<br/>
-
----
+<img src="assets/images/icon.png" width="80" alt="TaskNova Logo"/>
 
 ### ✦ TASKNOVA ✦
 
@@ -507,4 +351,4 @@ Passionate about software engineering, mobile application development, full-stac
 
 Made with ❤️ by Oshan Udeesha
 
-\</div>
+</div>

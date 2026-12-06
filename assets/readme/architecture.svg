@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-label="TaskNova project structure" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140826"/><stop offset="0.5" stop-color="#2b1055"/><stop offset="1" stop-color="#0f0620"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0.04"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#a855f7" stop-opacity="0.15"/><stop offset="1" stop-color="#c084fc" stop-opacity="0.55"/></linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5e9ff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+    <style>
+      .T{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:36px;font-weight:800;fill:url(#title)}
+      .p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;fill:#e6d9fa}
+      .k{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;fill:#c4a8ee}
+      .m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:14px}
+      .g{fill:#8b5cf6}
+      .f{fill:#e0c8ff;font-weight:700}
+      .x{fill:#e9d5ff}
+    </style>
+  </defs>
+  <rect width="1200" height="590" rx="30" fill="url(#bg)"/>
+  <g filter="url(#blur)">
+    <circle r="140" fill="#9333ea" opacity="0.6"><animate attributeName="cx" values="170;520;170" dur="11s" repeatCount="indefinite"/><animate attributeName="cy" values="160;500;160" dur="13s" repeatCount="indefinite"/></circle>
+    <circle r="130" fill="#d946ef" opacity="0.4"><animate attributeName="cx" values="1040;700;1040" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="500;170;500" dur="9s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="600" y="62" text-anchor="middle" class="T">Project Architecture</text>
+  <text x="600" y="95" text-anchor="middle" class="p">Organized for maintainability and scalability.</text>
+
+  <!-- Pane 1 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="6s" repeatCount="indefinite"/>
+    <rect x="20" y="120" width="360" height="445" rx="30" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+    <circle cx="48" cy="148" r="5" fill="#f87171"/><circle cx="66" cy="148" r="5" fill="#fbbf24"/><circle cx="84" cy="148" r="5" fill="#4ade80"/>
+    <text x="108" y="152" class="k">PROJECT ROOT</text>
+    <g class="m">
+      <text x="48" y="190"><tspan class="f">TaskNova/</tspan></text>
+      <text x="70" y="214"><tspan class="g">├─ </tspan><tspan class="f">assets/</tspan></text>
+      <text x="92" y="238"><tspan class="g">├─ </tspan><tspan class="f">images/</tspan></text>
+      <text x="92" y="262"><tspan class="g">├─ </tspan><tspan class="f">readme/</tspan></text>
+      <text x="92" y="286"><tspan class="g">└─ </tspan><tspan class="f">expo.icon/</tspan></text>
+      <text x="70" y="310"><tspan class="g">├─ </tspan><tspan class="f">docs/</tspan></text>
+      <text x="92" y="334"><tspan class="g">└─ </tspan><tspan class="f">screenshots/</tspan></text>
+      <text x="70" y="358"><tspan class="g">└─ </tspan><tspan class="f">src/</tspan></text>
+      <text x="92" y="382"><tspan class="g">├─ </tspan><tspan class="f">app/</tspan></text>
+      <text x="114" y="406"><tspan class="g">├─ </tspan><tspan class="x">_layout.tsx</tspan></text>
+      <text x="114" y="430"><tspan class="g">├─ </tspan><tspan class="x">index.tsx</tspan></text>
+      <text x="114" y="454"><tspan class="g">├─ </tspan><tspan class="x">add.tsx</tspan></text>
+      <text x="114" y="478"><tspan class="g">├─ </tspan><tspan class="x">tasks.tsx</tspan></text>
+      <text x="114" y="502"><tspan class="g">├─ </tspan><tspan class="x">completed.tsx</tspan></text>
+      <text x="114" y="526"><tspan class="g">├─ </tspan><tspan class="x">profile.tsx</tspan></text>
+      <text x="114" y="550"><tspan class="g">└─ </tspan><tspan class="x">settings.tsx</tspan></text>
+    </g>
+  </g>
+
+  <!-- Pane 2 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="6s" begin="1.2s" repeatCount="indefinite"/>
+    <rect x="420" y="120" width="360" height="445" rx="30" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+    <circle cx="448" cy="148" r="5" fill="#f87171"/><circle cx="466" cy="148" r="5" fill="#fbbf24"/><circle cx="484" cy="148" r="5" fill="#4ade80"/>
+    <text x="508" y="152" class="k">SRC · COMPONENTS</text>
+    <g class="m">
+      <text x="448" y="190"><tspan class="f">src/</tspan></text>
+      <text x="470" y="214"><tspan class="g">├─ </tspan><tspan class="f">components/</tspan></text>
+      <text x="492" y="238"><tspan class="g">├─ </tspan><tspan class="f">auth/</tspan></text>
+      <text x="492" y="262"><tspan class="g">├─ </tspan><tspan class="f">onboarding/</tspan></text>
+      <text x="492" y="286"><tspan class="g">├─ </tspan><tspan class="f">ui/</tspan></text>
+      <text x="492" y="310"><tspan class="g">├─ </tspan><tspan class="x">animated-icon.tsx</tspan></text>
+      <text x="492" y="334"><tspan class="g">├─ </tspan><tspan class="x">app-tabs.tsx</tspan></text>
+      <text x="492" y="358"><tspan class="g">├─ </tspan><tspan class="x">task-card.tsx</tspan></text>
+      <text x="492" y="382"><tspan class="g">└─ </tspan><tspan class="x">Skeleton.tsx</tspan></text>
+      <text x="470" y="406"><tspan class="g">├─ </tspan><tspan class="f">config/</tspan></text>
+      <text x="492" y="430"><tspan class="g">└─ </tspan><tspan class="x">firebase.ts</tspan></text>
+      <text x="470" y="454"><tspan class="g">├─ </tspan><tspan class="f">constants/</tspan></text>
+      <text x="492" y="478"><tspan class="g">└─ </tspan><tspan class="x">theme.ts</tspan></text>
+    </g>
+  </g>
+
+  <!-- Pane 3 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="6s" begin="2.4s" repeatCount="indefinite"/>
+    <rect x="820" y="120" width="360" height="445" rx="30" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+    <circle cx="848" cy="148" r="5" fill="#f87171"/><circle cx="866" cy="148" r="5" fill="#fbbf24"/><circle cx="884" cy="148" r="5" fill="#4ade80"/>
+    <text x="908" y="152" class="k">LOGIC &amp; CONFIG</text>
+    <g class="m">
+      <text x="848" y="190"><tspan class="f">src/</tspan></text>
+      <text x="870" y="214"><tspan class="g">├─ </tspan><tspan class="f">contexts/</tspan></text>
+      <text x="892" y="238"><tspan class="g">├─ </tspan><tspan class="x">auth-context.tsx</tspan></text>
+      <text x="892" y="262"><tspan class="g">└─ </tspan><tspan class="x">theme-context.tsx</tspan></text>
+      <text x="870" y="286"><tspan class="g">├─ </tspan><tspan class="f">hooks/</tspan></text>
+      <text x="870" y="310"><tspan class="g">├─ </tspan><tspan class="f">services/</tspan></text>
+      <text x="892" y="334"><tspan class="g">├─ </tspan><tspan class="x">task.service.ts</tspan></text>
+      <text x="892" y="358"><tspan class="g">└─ </tspan><tspan class="x">notification.service.ts</tspan></text>
+      <text x="870" y="382"><tspan class="g">└─ </tspan><tspan class="f">types/</tspan></text>
+      <text x="848" y="430"><tspan class="f">TaskNova/</tspan></text>
+      <text x="870" y="454"><tspan class="g">├─ </tspan><tspan class="x">app.json</tspan></text>
+      <text x="870" y="478"><tspan class="g">├─ </tspan><tspan class="x">eas.json</tspan></text>
+      <text x="870" y="502"><tspan class="g">├─ </tspan><tspan class="x">package.json</tspan></text>
+      <text x="870" y="526"><tspan class="g">└─ </tspan><tspan class="x">README.md</tspan></text>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNjUzNTJkYi01ZmY2LTQ3MTUtODA1MS03YWU2MDFmOTc0N2YAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJuLsA/KuZUtsSi907ggpcgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMDBmZGNkOC1mZDJkLTRlZmYtOTliOS1mNjZhZmE1MzRiZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogDzwZy4adQ9XYtX6doutzgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5u309XjRkhmjWNS8qbXooieUU6tpayWUxeMNrrZA3rekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGZQ5xs9IDCFe5KVjhlY0h4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIF7CasKCUMFez+IGUfAbX7SQdeeJB9SedD3ZSMAgqWDZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSAbZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM2NTM1MmRiLTVmZjYtNDcxNS04MDUxLTdhZTYwMWY5NzQ3Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZkNmQ0NmUzLTVmOTEtNGZjNC1iOGJjLTVhMzExZGExNjUzZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDm7fT1eNGSGaNY1LypteiiJ5RTq2lrJZTF4w2utkDet6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7oaX9TWIKNRDgtiXLs/Q8VmsMT4Rq9WdpaSRwXggB2uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJuX6RNXdv6xzipaI7qoZaEXgaakdifdvozv5uaoDqNB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAgQAasFmTL/4RMnGoYcyMDCOZlG9Vd28GIa591URN0G6SQ20phQkX5pIqJP0d41tEEVazDvJQ8q4yc5KDSNWfc=</c2pa:manifest></metadata></svg>

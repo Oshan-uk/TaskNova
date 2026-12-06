@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" role="img" aria-label="TaskNova setup: configure Firebase and run the application" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140826"/>
+      <stop offset="0.5" stop-color="#2b1055"/>
+      <stop offset="1" stop-color="#0f0620"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9d5ff" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#a855f7" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+    <clipPath id="clipL"><rect x="20" y="25" width="580" height="520" rx="34"/></clipPath>
+    <clipPath id="clipR"><rect x="620" y="25" width="560" height="520" rx="34"/></clipPath>
+    <style>
+      .h{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:25px;font-weight:700;fill:#f5e9ff}
+      .p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15.5px;fill:#e2d3f8}
+      .k{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;fill:#c4a8ee}
+      .b{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;fill:#f5e9ff}
+      .n{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:18px;font-weight:800;fill:#fff}
+      .m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:12.5px;fill:#e9d5ff}
+      .mc{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:14px;fill:#e9d5ff}
+      .v{fill:#f0abfc}
+      .l{fill:#93c5fd}
+    </style>
+  </defs>
+
+  <rect width="1200" height="570" rx="30" fill="url(#bg)"/>
+  <g filter="url(#blur)">
+    <circle r="140" fill="#9333ea" opacity="0.65"><animate attributeName="cx" values="150;520;150" dur="11s" repeatCount="indefinite"/><animate attributeName="cy" values="120;460;120" dur="13s" repeatCount="indefinite"/></circle>
+    <circle r="130" fill="#d946ef" opacity="0.45"><animate attributeName="cx" values="1060;700;1060" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="460;110;460" dur="9s" repeatCount="indefinite"/></circle>
+    <circle r="100" fill="#6366f1" opacity="0.5"><animate attributeName="cx" values="600;640;600" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="40;520;40" dur="14s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- LEFT CARD: Configure Firebase -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" repeatCount="indefinite"/>
+    <rect x="20" y="25" width="580" height="520" rx="34" fill="url(#glass)"/>
+    <rect x="20" y="25" width="580" height="520" rx="34" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+    <path d="M60 26 H560" stroke="#fff" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+    <g clip-path="url(#clipL)">
+      <rect y="15" width="150" height="540" fill="url(#shimmer)" transform="skewX(-20)">
+        <animate attributeName="x" values="-300;800" dur="6s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <circle cx="68" cy="82" r="22" fill="url(#badge)"/>
+    <text x="68" y="89" text-anchor="middle" class="n">03</text>
+    <text x="104" y="90" class="h">Configure Firebase</text>
+
+    <text x="48" y="140" class="p">Create a project at the <tspan class="l" font-weight="700">Firebase Console</tspan> and enable:</text>
+    <circle cx="56" cy="168" r="4" fill="#c084fc"/>
+    <text x="72" y="173" class="p">Firebase Authentication (Email/Password)</text>
+    <circle cx="56" cy="196" r="4" fill="#c084fc"/>
+    <text x="72" y="201" class="p">Cloud Firestore</text>
+
+    <text x="48" y="246" class="p">Create a <tspan font-family="Consolas,monospace" fill="#f0abfc">.env</tspan> file in the root directory:</text>
+
+    <rect x="44" y="266" width="532" height="256" rx="18" fill="#0f0620" fill-opacity="0.6" stroke="#fff" stroke-opacity="0.14"/>
+    <circle cx="66" cy="288" r="5" fill="#f87171"/>
+    <circle cx="84" cy="288" r="5" fill="#fbbf24"/>
+    <circle cx="102" cy="288" r="5" fill="#4ade80"/>
+    <text x="124" y="292" class="k">.ENV</text>
+    <text class="m" x="66" y="330">EXPO_PUBLIC_FIREBASE_API_KEY=<tspan class="v">your_api_key</tspan></text>
+    <text class="m" x="66" y="358">EXPO_PUBLIC_FIREBASE_APP_ID=<tspan class="v">your_app_id</tspan></text>
+    <text class="m" x="66" y="386">EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=<tspan class="v">your_auth_domain</tspan></text>
+    <text class="m" x="66" y="414">EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=<tspan class="v">your_messaging_sender_id</tspan></text>
+    <text class="m" x="66" y="442">EXPO_PUBLIC_FIREBASE_PROJECT_ID=<tspan class="v">your_project_id</tspan></text>
+    <text class="m" x="66" y="470">EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=<tspan class="v">your_storage_bucket</tspan></text>
+    <rect x="66" y="486" width="8" height="16" fill="#e9d5ff"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- RIGHT CARD: Run the Application -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" begin="1.5s" repeatCount="indefinite"/>
+    <rect x="620" y="25" width="560" height="520" rx="34" fill="url(#glass)"/>
+    <rect x="620" y="25" width="560" height="520" rx="34" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+    <path d="M660 26 H1140" stroke="#fff" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+    <g clip-path="url(#clipR)">
+      <rect y="15" width="150" height="540" fill="url(#shimmer)" transform="skewX(-20)">
+        <animate attributeName="x" values="-300;1400" dur="7s" begin="1.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <circle cx="668" cy="82" r="22" fill="url(#badge)"/>
+    <text x="668" y="89" text-anchor="middle" class="n">04</text>
+    <text x="704" y="90" class="h">Run the Application</text>
+
+    <text x="648" y="140" class="p">Start the development server:</text>
+    <rect x="644" y="158" width="512" height="62" rx="16" fill="#0f0620" fill-opacity="0.6" stroke="#fff" stroke-opacity="0.14"/>
+    <text x="668" y="196" class="mc"><tspan fill="#c084fc">$</tspan> npx expo start</text>
+
+    <text x="648" y="268" class="p">Run on a specific platform:</text>
+    <text x="668" y="302" class="k">PLATFORM</text>
+    <text x="860" y="302" class="k">COMMAND</text>
+
+    <rect x="644" y="316" width="512" height="54" rx="16" fill="#fff" fill-opacity="0.07" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="668" y="349" class="b">Android</text>
+    <text x="860" y="348" class="mc">npx expo run:android</text>
+
+    <rect x="644" y="380" width="512" height="54" rx="16" fill="#fff" fill-opacity="0.07" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="668" y="413" class="b">iOS</text>
+    <text x="860" y="412" class="mc">npx expo run:ios</text>
+
+    <rect x="644" y="444" width="512" height="54" rx="16" fill="#fff" fill-opacity="0.07" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="668" y="477" class="b">Web</text>
+    <text x="860" y="476" class="mc">npx expo start --web</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMGI2Zjk4Mi1jZTQ4LTRhMWYtYWEwZC1kMDJiMTE0NGQwZjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLdFP//Jk3dQskXfwTyicjkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MmJjYzI5NS1mM2Q0LTRkMjEtOTdlYS0wMjlkMDhhODJmNWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoUWLo3ybkwC55Z8sVpKvW3AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggIeDq2Ck3ze+gbsPNzeXndhuiQvpFdBChyHTbtF8MtPykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJ1C0nkPua5VCvWiJFwh+0IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEopXN95EnNF+n2u+yUXoN9jEYNCd2fIicAQfdkf/b8kZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR9dZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUwYjZmOTgyLWNlNDgtNGExZi1hYTBkLWQwMmIxMTQ0ZDBmMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjExNWQ0M2MwLTJmMDctNDQwMS1iNTQ4LTRmYTllZDRjN2M1OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAh4OrYKTfN76Buw83N5ed2G6JC+kV0EKHIdNu0Xwy0/KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6likhenkwUU1q0HE1F1jiEqx5w2euTYl/WCb3pKDYruiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO9stgYU91AjDH6i6x0stuXQzPpT8NT7Ni+skHGejGc90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHqWjz5aUDOShR7IDgnO7J7iPaTUdtf/fM+dQhscQVYluY5OWTeUqXmhc/WyRUvWG41ZPfrGaFn39RYOMwZLrZM=</c2pa:manifest></metadata></svg>

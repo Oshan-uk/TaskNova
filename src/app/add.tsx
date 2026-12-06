@@ -5,7 +5,6 @@ import DateTimePicker, {
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -73,10 +72,30 @@ export default function AddScreen() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [loadingTask, setLoadingTask] = useState(Boolean(id));
+
+  const [message, setMessage] = useState('');
+  const [messageTitle, setMessageTitle] = useState('');
+  const [messageType, setMessageType] = useState<'error' | 'success'>('error');
 
   const surface = isDark ? '#25213B' : '#FFFFFF';
   const border = colors.glassBorder;
+
+  const showMessage = (
+    title: string,
+    description: string,
+    type: 'error' | 'success' = 'error'
+  ) => {
+    setMessageTitle(title);
+    setMessage(description);
+    setMessageType(type);
+  };
+
+  const clearMessage = () => {
+    setMessage('');
+    setMessageTitle('');
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -90,6 +109,8 @@ export default function AddScreen() {
         setShowDatePicker(false);
         setShowTimePicker(false);
         setSaving(false);
+        setSaved(false);
+        clearMessage();
 
         const defaultTime = new Date();
         defaultTime.setHours(9, 0, 0, 0);
@@ -110,7 +131,6 @@ export default function AddScreen() {
         const task = tasks.find((item) => item.id === id);
 
         if (!task) {
-          Alert.alert('Task Not Found', 'This task could not be found.');
           router.replace('/tasks');
           return;
         }
@@ -130,7 +150,6 @@ export default function AddScreen() {
 
         setSelectedDate(date ? 'Custom Date' : 'No Date');
       } catch {
-        Alert.alert('Error', 'Unable to load this task.');
         router.replace('/tasks');
       } finally {
         setLoadingTask(false);
@@ -147,6 +166,7 @@ export default function AddScreen() {
 
     setDueDate(date);
     setSelectedDate(label);
+    clearMessage();
   };
 
   const handleCustomDate = (
@@ -161,6 +181,7 @@ export default function AddScreen() {
       date.setHours(0, 0, 0, 0);
       setDueDate(date);
       setSelectedDate('Custom Date');
+      clearMessage();
     }
   };
 
@@ -174,6 +195,7 @@ export default function AddScreen() {
 
     if (event.type === 'set' && time) {
       setDueTime(time);
+      clearMessage();
     }
   };
 
@@ -193,8 +215,33 @@ export default function AddScreen() {
   };
 
   const handleSave = async () => {
-    if (!title.trim()) {
-      Alert.alert('Missing Title', 'Please enter a task title.');
+    if (saving || saved) return;
+
+    clearMessage();
+
+    const cleanTitle = title.trim();
+
+    if (!cleanTitle) {
+      showMessage(
+        'Task Title Required',
+        'Give your task a name before saving. What needs to be done?'
+      );
+      return;
+    }
+
+    if (cleanTitle.length < 2) {
+      showMessage(
+        'Title Too Short',
+        'Please enter a task title containing at least 2 characters.'
+      );
+      return;
+    }
+
+    if (cleanTitle.length > 100) {
+      showMessage(
+        'Title Too Long',
+        'Your task title cannot exceed 100 characters.'
+      );
       return;
     }
 
@@ -211,7 +258,7 @@ export default function AddScreen() {
       : null;
 
     const taskData: TaskInput = {
-      title: title.trim(),
+      title: cleanTitle,
       description: description.trim(),
       category,
       priority,
@@ -224,36 +271,30 @@ export default function AddScreen() {
       if (isEditing && id) {
         await updateTask(id, taskData);
 
-        Alert.alert(
-          'Task Updated',
-          'Your task has been successfully updated.',
-          [
-            {
-              text: 'OK',
-              onPress: () => router.replace('/tasks'),
-            },
-          ]
+        showMessage(
+          'Task Updated Successfully!',
+          'Your changes have been saved. Great job!',
+          'success'
         );
       } else {
         await createTask(taskData);
 
-        Alert.alert(
-          'Task Created',
-          'Your task has been successfully saved.',
-          [
-            {
-              text: 'OK',
-              onPress: () => router.replace('/tasks'),
-            },
-          ]
+        showMessage(
+          'Task Created Successfully!',
+          'Your new task has been added to your task list.',
+          'success'
         );
       }
-    } catch (error) {
-      Alert.alert(
-        'Unable to Save',
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong. Please try again.'
+
+      setSaved(true);
+
+      setTimeout(() => {
+        router.replace('/tasks');
+      }, 1200);
+    } catch {
+      showMessage(
+        'Unable to Save Task',
+        'Something went wrong while saving your task. Please check your connection and try again.'
       );
     } finally {
       setSaving(false);
@@ -368,7 +409,10 @@ export default function AddScreen() {
 
           <TextInput
             value={title}
-            onChangeText={setTitle}
+            onChangeText={(value) => {
+              setTitle(value);
+              clearMessage();
+            }}
             placeholder="What needs to be done?"
             placeholderTextColor={colors.textSecondary}
             style={[
@@ -380,6 +424,8 @@ export default function AddScreen() {
               },
             ]}
             maxLength={100}
+            editable={!saving && !saved}
+            returnKeyType="next"
           />
 
           <Text style={[styles.label, { color: colors.text }]}>
@@ -388,7 +434,10 @@ export default function AddScreen() {
 
           <TextInput
             value={description}
-            onChangeText={setDescription}
+            onChangeText={(value) => {
+              setDescription(value);
+              clearMessage();
+            }}
             placeholder="Add some details about your task..."
             placeholderTextColor={colors.textSecondary}
             multiline
@@ -403,6 +452,7 @@ export default function AddScreen() {
               },
             ]}
             maxLength={500}
+            editable={!saving && !saved}
           />
         </View>
 
@@ -420,7 +470,11 @@ export default function AddScreen() {
               return (
                 <Pressable
                   key={item}
-                  onPress={() => setCategory(item)}
+                  disabled={saving || saved}
+                  onPress={() => {
+                    setCategory(item);
+                    clearMessage();
+                  }}
                   style={[
                     styles.categoryOption,
                     {
@@ -469,7 +523,11 @@ export default function AddScreen() {
               return (
                 <Pressable
                   key={item.label}
-                  onPress={() => setPriority(item.label)}
+                  disabled={saving || saved}
+                  onPress={() => {
+                    setPriority(item.label);
+                    clearMessage();
+                  }}
                   style={[
                     styles.priorityOption,
                     {
@@ -516,6 +574,7 @@ export default function AddScreen() {
               return (
                 <Pressable
                   key={item.label}
+                  disabled={saving || saved}
                   onPress={() => handleDateSelection(item.label, item.days)}
                   style={[
                     styles.dateOption,
@@ -543,6 +602,7 @@ export default function AddScreen() {
           </View>
 
           <Pressable
+            disabled={saving || saved}
             onPress={() => setShowDatePicker(true)}
             style={[
               styles.customDateButton,
@@ -584,6 +644,7 @@ export default function AddScreen() {
           {dueDate && (
             <>
               <Pressable
+                disabled={saving || saved}
                 onPress={() => setShowTimePicker(true)}
                 style={[
                   styles.customDateButton,
@@ -627,7 +688,8 @@ export default function AddScreen() {
                   value={dueTime}
                   mode="time"
                   display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                  onChange={handleCustomTime}
+                  onValueChange={handleCustomTime}
+                  onDismiss={() => setShowTimePicker(false)}
                 />
               )}
 
@@ -646,11 +708,13 @@ export default function AddScreen() {
           )}
 
           <Pressable
+            disabled={saving || saved}
             onPress={() => {
               setDueDate(null);
               setSelectedDate('No Date');
               setShowDatePicker(false);
               setShowTimePicker(false);
+              clearMessage();
             }}
             style={[
               styles.noDateButton,
@@ -695,7 +759,8 @@ export default function AddScreen() {
               mode="date"
               display={Platform.OS === 'ios' ? 'spinner' : 'default'}
               minimumDate={new Date()}
-              onChange={handleCustomDate}
+              onValueChange={handleCustomDate}
+              onDismiss={() => setShowDatePicker(false)}
             />
           )}
 
@@ -712,15 +777,79 @@ export default function AddScreen() {
           )}
         </View>
 
+        {message !== '' && (
+          <View
+            style={[
+              styles.messageContainer,
+              {
+                backgroundColor:
+                  messageType === 'success'
+                    ? isDark ? '#173C32' : '#E9F9F1'
+                    : isDark ? '#40232F' : '#FFF0F1',
+                borderColor:
+                  messageType === 'success'
+                    ? '#37B87955'
+                    : '#E74C3C35',
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.messageIconContainer,
+                {
+                  backgroundColor:
+                    messageType === 'success'
+                      ? '#37B87920'
+                      : '#E74C3C20',
+                },
+              ]}
+            >
+              <Ionicons
+                name={
+                  messageType === 'success'
+                    ? 'checkmark-circle'
+                    : 'alert-circle'
+                }
+                size={23}
+                color={messageType === 'success' ? '#27AE70' : '#E74C3C'}
+              />
+            </View>
+
+            <View style={styles.messageContent}>
+              <Text
+                style={[
+                  styles.messageTitle,
+                  {
+                    color: messageType === 'success'
+                      ? '#27AE70'
+                      : '#E74C3C',
+                  },
+                ]}
+              >
+                {messageTitle}
+              </Text>
+
+              <Text
+                style={[
+                  styles.messageText,
+                  { color: colors.textSecondary },
+                ]}
+              >
+                {message}
+              </Text>
+            </View>
+          </View>
+        )}
+
         <Pressable
           onPress={handleSave}
-          disabled={saving}
+          disabled={saving || saved}
           style={[
             styles.saveButton,
             {
               backgroundColor: colors.primary,
               shadowColor: colors.primary,
-              opacity: saving ? 0.7 : 1,
+              opacity: saving || saved ? 0.7 : 1,
             },
           ]}
         >
@@ -734,7 +863,11 @@ export default function AddScreen() {
                 color="#FFFFFF"
               />
               <Text style={styles.saveButtonText}>
-                {isEditing ? 'Save Changes' : 'Create Task'}
+                {saved
+                  ? 'Saved Successfully'
+                  : isEditing
+                    ? 'Save Changes'
+                    : 'Create Task'}
               </Text>
             </>
           )}
@@ -915,6 +1048,35 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '800',
+  },
+  messageContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 14,
+    borderRadius: 16,
+    marginBottom: 18,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  messageIconContainer: {
+    width: 39,
+    height: 39,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  messageContent: {
+    flex: 1,
+  },
+  messageTitle: {
+    fontSize: 13,
+    fontWeight: '900',
+    marginBottom: 4,
+  },
+  messageText: {
+    fontSize: 12,
+    lineHeight: 18,
   },
   saveButton: {
     height: 56,

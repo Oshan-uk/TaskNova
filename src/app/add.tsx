@@ -119,16 +119,26 @@ export default function AddScreen() {
     }, [id])
   );
 
+ 
   useEffect(() => {
     if (!id) {
       setLoadingTask(false);
       return;
     }
 
+    let isActive = true;
+
     const loadTask = async () => {
+      setSaved(false);
+      setSaving(false);
+      setLoadingTask(true);
+      clearMessage();
+
       try {
         const tasks = await getTasks();
         const task = tasks.find((item) => item.id === id);
+
+        if (!isActive) return;
 
         if (!task) {
           router.replace('/tasks');
@@ -146,18 +156,33 @@ export default function AddScreen() {
 
         if (date) {
           setDueTime(new Date(date));
+        } else {
+          const defaultTime = new Date();
+          defaultTime.setHours(9, 0, 0, 0);
+          setDueTime(defaultTime);
         }
 
         setSelectedDate(date ? 'Custom Date' : 'No Date');
+        setShowDatePicker(false);
+        setShowTimePicker(false);
       } catch {
-        router.replace('/tasks');
+        if (isActive) {
+          router.replace('/tasks');
+        }
       } finally {
-        setLoadingTask(false);
+        if (isActive) {
+          setLoadingTask(false);
+        }
       }
     };
 
-    loadTask();
+    void loadTask();
+
+    return () => {
+      isActive = false;
+    };
   }, [id]);
+
 
   const handleDateSelection = (label: string, days: number) => {
     const date = new Date();

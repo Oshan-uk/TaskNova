@@ -18,7 +18,7 @@
 <img src="assets/readme/about.svg" width="100%" alt="A Smarter Way to Stay Organized - TaskNova is a modern, cross-platform task management application built with React Native, Expo, TypeScript and Firebase."/></div>
 <div align="center">TaskNova in Action
 <p>Experience the interface, features and interactions of TaskNova.</p>
-<div style="display: inline-block; padding: 7px; border-radius: 24px; background: linear-gradient(135deg, #4C1D95, #7952D6, #4C1D95); box-shadow: 0 10px 35px rgba(121, 82, 214, 0.35);"><img src="assets/readme/tasknova-demo.gif" width="45%" alt="TaskNova Animated Application Demo"/></div>
+
 
 
 </div><div align="center">🎬 Watch the Full Development Showcase 🎬

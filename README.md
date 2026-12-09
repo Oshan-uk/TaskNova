@@ -107,15 +107,6 @@
 
 <img src="assets/readme/setup.svg" width="100%" alt="Configure Firebase with a .env file and run the application with npx expo start"/></div><img src="assets/readme/divider.svg" width="100%" alt=""/><div align="center"><img src="assets/readme/security.svg" width="100%" alt="Security and data"/></div><img src="assets/readme/divider.svg" width="100%" alt=""/><div align="center"><img src="assets/readme/future.svg" width="100%" alt="Future enhancements"/></div><img src="assets/readme/divider.svg" width="100%" alt=""/><div align="center">
 
-<div align="center">
-
-### ...SEE TASKNOVA MOTION...
-
-<marquee direction="left" scrollamount="10">
-<img src="assets/readme/screenshots/splashscreen.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/authentication.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/home-light.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/home-dark.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/tasks.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/pending.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/add-task.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/edit-task.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/completed.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/profile.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/settings.png" width="150" style="border-radius: 15px;"/> &nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/readme/screenshots/task-notification.png" width="150" style="border-radius: 15px;"/>
-</marquee>
-
-</div>
 
 <img src="assets/readme/divider.svg" width="100%" alt=""/>
 

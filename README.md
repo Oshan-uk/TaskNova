@@ -1,4 +1,3 @@
-```html
 <div align="center">
 
 <img src="assets/readme/banner.svg" width="100%" alt="TaskNova - Plan Better. Stay Organized. Achieve More."/>
@@ -267,4 +266,3 @@
 <img src="assets/readme/footer.svg" width="100%" alt="TaskNova - Organize Your Day. Own Your Productivity. Made with love by Oshan Udeesha"/>
 
 </div>
-```

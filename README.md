@@ -39,8 +39,8 @@
 
 ### 🎬 Watch the Full Development Showcase 🎬
 
-<a href="YOUR_YOUTUBE_VIDEO_URL">
-  <img src="assets/readme/demo.svg" width="100%" alt="Watch the Full TaskNova Application Demo on YouTube"/>
+<a href="https://youtube.com/shorts/rk1832r-NTw?si=Z_1yWG1iP4WTvLFB">
+  <img src="assets/readme/demo.svg" width="100%" alt="Watch the TaskNova Application Demo on YouTube"/>
 </a>
 
 </div>
